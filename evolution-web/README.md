@@ -46,4 +46,12 @@ Utiliza el script de PowerShell separado para publicar primero en `evolution-web
 ## Evolution Hybrid Cloud
 La versión híbrida prioriza Cloudflare para preguntas libres en el origen GitHub Pages autorizado. Activa Qwen local como respaldo opcional. Las reglas y autorizaciones de la bitácora permanecen locales. El historial se conserva en el navegador y no se envía automáticamente al servidor. Consulte AUDITORIA_HYBRID.md. En file:// se utiliza el modo local; pruebe la nube en GitHub Pages.
 
-Actualizacion V3: consulta de disponibilidad integrada. Pruebas anteriores conservadas; requieren nueva validacion.
+## Revisión de disponibilidad V3
+- La frase «que eprosan esta libre hoy?» y variantes con libre/disponible se dirigen al núcleo local antes de consultar el modelo remoto.
+- La consulta lee la bitácora vigente, considera titular y relevo cubierto como compromisos registrados (criterio conservador), excluye personas inactivas y distingue cupo semanal de tres relevos. Una fecha sin hora consulta el día completo; una hora sola consulta ese instante. No presupone calendarios externos ni disponibilidad personal confirmada.
+- Las consultas de disponibilidad no escriben datos ni envían los registros a Cloudflare. El modelo Cloud sigue siendo principal para preguntas generales. Qwen queda en opciones avanzadas, sin descarga automática.
+- Verificado: 12/12 reglas, 9/9 integración híbrida simulada, 24 bloques de sintaxis, 26/26 flujos Chromium con cero excepciones (almacenamiento y modelo simulados), nueva prueba de disponibilidad en ambos motores PC/móvil (errores de escritura, datos reales de prueba, cupo, franja, inactivos, datos vacíos y ausencia de cambios).
+- Pendiente: comprobar desde GitHub Pages, en teléfono físico, y con los registros del usuario. No se cambió el servidor Cloudflare ni la versión oficial ni el video.
+
+
+V4: Cloudflare único motor generativo; reglas de bitácora en navegador; sin activación ni descarga de Qwen.

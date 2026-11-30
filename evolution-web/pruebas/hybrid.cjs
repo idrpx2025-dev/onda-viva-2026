@@ -9,8 +9,8 @@ const q={question:'Hola',history:[{role:'user',content:'private history'}],conte
 assert.equal((await api.chat(q)).answer,'Cloud OK');assert.equal(api.status().cloudState,'online');console.log('PASS cloud without local activation');
 assert.equal(sent[0].message,'Hola');assert.equal(sent[0].history.length,0);assert.equal(sent[0].context,undefined);console.log('PASS no automatic history or domain data transmission');
 assert.match((await api.chat({question:'quiten te creo'})).answer,/Sofía Lozano/);assert.equal(sent.length,1);console.log('PASS deterministic identity');
-await api.activate();await api.chat({...q,domain:true});assert.equal(sent.length,1);assert.equal(localCalls,1);console.log('PASS domain stays local');
-fail=true;assert.equal((await api.chat(q)).answer,'Local OK');assert.equal(api.status().cloudState,'offline');console.log('PASS rate-limit fallback to local model');
+await api.activate();await assert.rejects(api.chat({...q,domain:true}));assert.equal(sent.length,1);assert.equal(localCalls,0);console.log('PASS domain stays in rules, no local model');
+fail=true;assert.match((await api.chat(q)).answer,/no está disponible/);assert.equal(api.status().cloudState,'offline');console.log('PASS rate-limit fallback without model');
 await api.chat(q);assert.equal(sent.length,2);console.log('PASS cooldown avoids repeated remote calls');
 ready=false;assert.match((await api.chat(q)).answer,/no está disponible/);console.log('PASS usable fallback without model');
 const abort=new AbortController();abort.abort();await assert.rejects(api.chat(q,abort.signal),{name:'AbortError'});console.log('PASS cancellation');
