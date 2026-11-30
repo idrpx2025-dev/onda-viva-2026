@@ -141,7 +141,7 @@ body.ov-wow-compare #ov-mobile{left:63vw;width:34vw}
 @media(min-width:900px){body.ov-wow-touring[data-ow-tour-side="mobile"] #ov-wow-tour{left:24px;right:auto;bottom:25px}}
 
 </style>
-</head>
+<style>body.ov-evolution-open #ov-wow-launch{display:none!important}</style></head>
 <body>
   <iframe id="ov-desktop" class="ov-view" title="Onda Viva: aplicación de PC y tablet" allow="fullscreen"></iframe>
   <iframe id="ov-mobile" class="ov-view" title="Onda Viva: aplicación para teléfono" hidden></iframe>
@@ -4746,7 +4746,7 @@ button.equipo-abrir {
         &lt;/div&gt;
         &lt;div class="barra-acciones"&gt;
           &lt;div class="hoy" id="fecha-hoy"&gt;&lt;/div&gt;
-          &lt;button class="boton" type="button" id="ver-equipo" data-accion="equipo" aria-haspopup="dialog" aria-controls="dialogo" aria-label="Personas de la cabina · Beta" title="Personas de la cabina · Beta"&gt;Personas · Beta&lt;/button&gt;
+          &lt;button class="boton" type="button" id="ver-equipo" data-accion="equipo" aria-haspopup="dialog" aria-controls="dialogo" aria-label="Personas de la cabina · Beta" title="Personas de la cabina · Beta"&gt;Personas · Beta&lt;/button&gt;&lt;button type="button" class="boton ai-launch-desktop" data-ai-open aria-haspopup="dialog" aria-label="Asistente Evolution"&gt;&lt;svg  viewBox="0 0 48 48" fill="none" aria-hidden="true"&gt;&lt;path d="M18 7c2-5 7-5 10 0l13 25c3 6-3 10-8 7l-9-5M18 7 6 32c-3 7 2 11 9 7l17-10c5-3 5-8 2-13" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/&gt;&lt;/svg&gt;&lt;span&gt;Evolution IA&lt;/span&gt;&lt;/button&gt;
           &lt;button class="icon-btn" type="button" id="ver-ajustes" data-accion="ajustes" aria-haspopup="dialog" aria-controls="dialogo" aria-label="Ajustes" title="Ajustes"&gt;&lt;/button&gt;
         &lt;/div&gt;
       &lt;/header&gt;
@@ -6076,13 +6076,14 @@ button.equipo-abrir {
     }
   }
   window.OVSwitch = go;
+  window.OVPracticeActive = () =&gt; Boolean(sesionDemo);
   // Showcase works from either Settings dialog without navigating to another file.
   window.OVShowcaseSnapshot = () =&gt; {
     try {
       const original = typeof db !== 'undefined' ? db : null;
-      const empty = !original || !(original.personas?.length || original.programas?.length || original.relevos?.length);
-      const model = empty &amp;&amp; typeof Radio !== 'undefined' ? Radio.ejemplos() : original;
-      return window.parent !== window &amp;&amp; window.parent.OVWow?.summarizeModel?.(model) || null;
+      // An empty real bitacora stays empty; only explicit practice creates examples.
+      if (!original) return null;
+      return window.parent !== window &amp;&amp; window.parent.OVWow?.summarizeModel?.(original) || null;
     }
     catch(_error) { return null; }
   };
@@ -6111,7 +6112,255 @@ button.equipo-abrir {
   },true);
 })();
 &lt;/script&gt;
-&lt;/body&gt;
+&lt;style&gt;/* Evolution UI: colour-adaptive, private, accessible assistant. */
+:root{--ai-accent:#ff8053;--ai-glow:#9b4029;--ai-glow2:#f4ae6e;--ai-ink:#fff7ef}
+html[data-tema="morado"]{--ai-accent:#c4a5ff;--ai-glow:#6038b0;--ai-glow2:#9278e6;--ai-ink:#fff7ff}
+#ai-core{position:fixed;inset:0;margin:auto;width:min(680px,calc(100% - 36px));height:min(820px,calc(100% - 36px));max-width:none;max-height:none;padding:0;border:1px solid #ffffff30;border-radius:32px;background:#111213;color:var(--ai-ink);box-shadow:0 24px 100px #0009;overflow:hidden;font:inherit;isolation:isolate;box-sizing:border-box;z-index:999999}
+#ai-core:not([open]){display:none!important}#ai-core[open]{display:flex;flex-direction:column;animation:ai-enter .28s cubic-bezier(.2,.85,.25,1)}
+#ai-core::backdrop{background:#11151b96;backdrop-filter:blur(12px)}
+#ai-core::before{content:'';position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 90% -5%,var(--ai-glow2) 0%,transparent 42%),radial-gradient(ellipse at 5% 10%,var(--ai-glow) 0%,transparent 55%),linear-gradient(165deg,var(--ai-glow) 0%,#151516 47%,#111213 75%);opacity:.88;pointer-events:none}
+#ai-core *{box-sizing:border-box}#ai-core button{font:inherit;cursor:pointer;color:inherit;line-height:1.15}#ai-core button:disabled{opacity:.48;cursor:default}#ai-core button:focus-visible,#ai-core input:focus-visible{outline:2px solid var(--ai-accent);outline-offset:2px}
+.ai-header{display:flex;align-items:center;gap:12px;padding:20px 22px 12px;flex:none}.ai-header .ai-round{width:44px;height:44px}.ai-round{border:1px solid #ffffff35;background:#ffffff16;backdrop-filter:blur(18px);border-radius:50%;display:grid;place-items:center;padding:0;flex-shrink:0}.ai-round svg{width:20px;height:20px}.ai-brand{flex:1;min-width:0}.ai-brand strong{display:block;font-size:15px;letter-spacing:-.03em}.ai-brand small{display:block;color:#ffffffba;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
+.ai-log{flex:1;min-height:0;overflow:auto;padding:6px 22px 22px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff38 transparent}.ai-intro{padding:20px 0 20px}.ai-intro .ai-mark{width:53px;height:53px;display:block;margin-bottom:18px;filter:drop-shadow(0 0 16px #fff6)}.ai-kicker{font-size:10px;color:#fff9;letter-spacing:.18em;font-weight:700}.ai-intro h1{font-size:clamp(30px,5vw,47px);line-height:1.02;letter-spacing:-.065em;color:white;font-weight:520;margin:9px 0 13px}.ai-intro h1 span{color:var(--ai-accent);font-weight:650}.ai-intro p{font-size:13px;color:#fffc;max-width:35ch;margin:0;line-height:1.5}.ai-suggestions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:17px 0 3px}.ai-suggestions button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:space-between;gap:14px;border:1px solid #ffffff21;border-radius:20px;background:#ffffff10;padding:13px;min-height:87px;transition:background .2s,transform .2s}.ai-suggestions button:hover{background:#ffffff25;transform:translateY(-2px)}.ai-suggestions b{font-size:12px;font-weight:580}.ai-suggestions span{font-size:17px;color:var(--ai-accent)}
+.ai-message{margin:16px 0;max-width:96%;display:flex;flex-direction:column;align-items:flex-start;gap:7px;animation:ai-enter .23s ease-out}.ai-message.user{align-items:flex-end;margin-left:auto;max-width:83%}.ai-speaker{font-size:11px;color:#ffffffa8;font-weight:650}.ai-message.user .ai-text{background:#f9f9f7;color:#16191b;border-radius:22px 22px 5px 22px;padding:13px 16px}.ai-text{font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.ai-proposal{width:100%;border:1px solid #ffffff2d;background:linear-gradient(150deg,#ffffff17,#ffffff08);border-radius:22px;padding:16px;display:grid;gap:8px;overflow-wrap:anywhere}.ai-proposal strong{font-size:22px;letter-spacing:-.04em;color:white}.ai-proposal p{margin:0;font-size:12px;color:#fffd;line-height:1.4}.ai-note{font-size:10px!important;color:#ffffffaf!important;letter-spacing:.025em}.ai-actions,.ai-choices{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}.ai-chip,.ai-confirm{border:1px solid #ffffff2b;background:#ffffff13;border-radius:15px;padding:10px 12px;font-size:12px!important;min-height:38px;text-align:left}.ai-confirm{background:var(--ai-accent);border-color:transparent;color:#18131c!important;font-weight:750!important}.ai-choices .ai-chip{width:100%}
+.ai-compose{padding:10px 20px max(17px,env(safe-area-inset-bottom));flex:none;background:linear-gradient(0deg,#111213 78%,#11121300)}.ai-compose form{display:flex;align-items:center;gap:8px;border-radius:32px;border:1px solid #ffffff23;background:#222325;padding:7px 8px 7px 12px;box-shadow:inset 0 1px 0 #ffffff0a}.ai-compose input{font:inherit;color:#fff;font-size:16px;width:100%;min-width:0;border:0;background:transparent;padding:8px 1px;outline:none;box-shadow:none}.ai-compose input::placeholder{color:#ffffff72}.ai-compose .ai-round{width:34px;height:34px;border:0;background:transparent;color:#fff9}.ai-send{width:44px;height:44px;flex-shrink:0;border:2px solid transparent;border-radius:50%;background:linear-gradient(#292a2f,#101113) padding-box,conic-gradient(from 40deg,#fff3,#c9cfff,var(--ai-accent),#fff5,#fff,#58576f,#fff3) border-box;display:grid;place-items:center;box-shadow:0 3px 15px #0005}.ai-send svg{width:22px;height:22px}.ai-footer-note{text-align:center;font-size:10px;color:#ffffff80;margin:8px 0 0}.ai-thinking{display:flex;align-items:center;gap:4px;margin:18px 0;color:#fff9}.ai-thinking span{width:10px;height:10px;border-radius:50%;background:var(--ai-accent);animation:ai-pulse 1s infinite alternate}.ai-thinking span:nth-child(2){animation-delay:.13s}.ai-thinking span:nth-child(3){animation-delay:.26s}.ai-thinking span:nth-child(4){animation-delay:.39s}.ai-thinking small{font-size:9px;letter-spacing:.1em;margin-left:9px}
+.ai-launch-desktop{display:flex;align-items:center;gap:7px;white-space:nowrap}.ai-launch-desktop svg{width:19px;height:19px}.m-tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}.m-tab-indicator{width:calc((100% - 10px)/5)!important}.m-ai-tab svg{width:21px;height:21px}.m-ai-tab{color:var(--m-accent)!important}.m-ai-tab:active{transform:scale(.9)}
+html.ov-mobile #ai-core{width:min(var(--m-screen-w,390px),100vw);height:min(var(--m-screen-h,100dvh),100dvh);border-radius:38px}.ov-mobile .ai-header{padding:22px 17px 9px}.ov-mobile .ai-log{padding:6px 18px 20px}.ov-mobile .ai-intro{padding-top:18px}.ov-mobile .ai-intro h1{font-size:36px}.ov-mobile .ai-compose{padding-inline:14px}.ov-mobile .ai-brand small{font-size:9px}.ov-mobile .ai-suggestions button{min-height:85px}
+@media(max-width:600px){html.ov-mobile #ai-core,#ai-core{width:100vw;height:100dvh;border:0;border-radius:0;max-width:100vw;max-height:100dvh}.ai-header{padding-top:max(18px,env(safe-area-inset-top))}.ai-intro h1{font-size:37px}}
+@keyframes ai-pulse{to{transform:scale(1.45);opacity:.65}}@keyframes ai-enter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#ai-core[open],.ai-message,.ai-thinking span{animation:none!important}.ai-suggestions button{transition:none}}
+
+#ai-core #ai-input{background:transparent!important;border:0!important;border-radius:0!important;color:#fff!important;box-shadow:none!important}#ai-core #ai-input::placeholder{color:#ffffff72!important}
+
+#ai-core .ai-intro[hidden]{display:none!important}#ai-core #ai-input:focus-visible{outline:0!important}#ai-core .ai-compose form:focus-within{border-color:var(--ai-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--ai-accent) 24%,transparent)}#ai-status[data-ready="true"]{color:#d0ffd8!important}#ai-core .ai-text{overflow-wrap:anywhere;white-space:pre-wrap}
+/* Evolution 7: sliding local conversation history. */
+#ai-core .ai-header{gap:10px}#ai-core #ai-menu{flex-shrink:0}#ai-core #ai-menu svg{width:22px;height:22px}
+#ai-history[hidden]{display:none!important}#ai-history{position:absolute;inset:0;z-index:20;display:flex;overflow:hidden;isolation:isolate}
+#ai-history-shade{position:absolute;inset:0;background:#05060a8f;border:0;border-radius:0;backdrop-filter:blur(4px)}
+.ai-history-drawer{position:relative;display:flex;flex-direction:column;gap:14px;width:min(340px,88%);height:100%;padding:20px 16px max(20px,env(safe-area-inset-bottom));background:linear-gradient(155deg,color-mix(in srgb,var(--ai-glow) 40%,#19191b),#151517 40%);border-right:1px solid #ffffff22;box-shadow:14px 0 55px #0008;animation:ai-slide .24s cubic-bezier(.2,.85,.25,1);min-width:0}
+.ai-history-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.ai-history-head strong{font-size:20px;letter-spacing:-.04em}.ai-history-head small{display:block;font-size:11px;color:#ffffffa0;margin-top:4px}.ai-history-head .ai-round{width:37px;height:37px;flex-shrink:0}.ai-history-head svg{width:19px;height:19px}
+#ai-new-chat{display:flex;gap:10px;align-items:center;justify-content:center;border:0;border-radius:16px;padding:13px 10px;min-height:45px;background:var(--ai-accent);color:#19131a!important;font-weight:700!important;font-size:14px!important}
+.ai-history-search{display:flex;align-items:center;gap:8px;border:1px solid #ffffff26;border-radius:14px;background:#ffffff0c;padding:0 12px;color:#ffffffaa}.ai-history-search svg{width:17px;height:17px;flex-shrink:0}#ai-core #ai-search{width:100%;min-width:0;padding:12px 0;background:transparent!important;color:white!important;box-shadow:none!important;border:0!important;border-radius:0;font:inherit;font-size:14px;outline:0}.ai-history-search:focus-within{border-color:var(--ai-accent)}#ai-search::placeholder{color:#ffffff80}
+.ai-history-label{font-size:10px;letter-spacing:.1em;color:#ffffff9c;font-weight:700;margin:0 2px}#ai-chat-list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin;scrollbar-color:#ffffff38 transparent}.ai-history-row{display:flex;align-items:center;gap:4px;border:1px solid transparent;border-radius:14px;padding:3px 4px;min-width:0}.ai-history-row.current{border-color:color-mix(in srgb,var(--ai-accent) 50%,transparent);background:#ffffff0c}.ai-history-select{flex:1;min-width:0;text-align:left;border:0;background:transparent;padding:11px 8px;border-radius:10px}.ai-history-select strong{font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}.ai-history-select small{display:block;font-size:10px;color:#ffffff88;margin-top:5px}.ai-history-remove{background:none;border:0;border-radius:10px;width:32px;height:38px;font-size:22px!important;color:#ffffff99!important;flex-shrink:0}.ai-history-remove:hover,.ai-history-select:hover{background:#ffffff13}.ai-history-delete-label{margin:4px;font-size:12px}.ai-history-row:has(.ai-history-delete-label){display:block;background:#ffffff0a;padding:10px}.ai-history-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:6px}.ai-history-danger{border:1px solid #ff83835c;background:#ab343c33;border-radius:12px;padding:9px 11px;font-size:12px!important;color:#ffd9d9!important}.ai-history-empty{font-size:13px;line-height:1.5;color:#ffffffa0;padding:8px 4px}.ai-history-note{font-size:10px;color:#ffffff90;line-height:1.5;margin:0 3px;flex:none}
+@keyframes ai-slide{from{transform:translateX(-100%);opacity:.5}to{transform:translateX(0);opacity:1}}@media(prefers-reduced-motion:reduce){.ai-history-drawer{animation:none}}
+
+
+/* Explicit opt-in and progress; domain rules do not depend on the model. */
+.ai-model-controls{display:grid;gap:8px;margin:0 18px 8px;padding:10px 12px;border:1px solid #ffffff24;background:#ffffff0c;border-radius:16px;color:var(--ai-ink)}
+.ai-model-controls summary{cursor:pointer;font-size:11px;color:inherit}.ai-model-controls:not([open]){padding:7px 12px}.ai-model-controls:not([open])&gt;*:not(summary){display:none!important}.ai-model-controls strong{display:block;font-size:12px}.ai-model-controls small{display:block;font-size:11px;opacity:.85;overflow-wrap:anywhere;line-height:1.3}
+.ai-model-actions{display:flex;gap:8px;align-items:center}.ai-model-actions select,.ai-model-actions button{min-width:0;border:1px solid #ffffff30;border-radius:10px;font:600 12px system-ui;padding:7px;color:var(--ai-ink);background:#29252c}.ai-model-actions select{flex:1}.ai-model-actions button{background:var(--ai-accent);color:#16121a}.ai-model-actions button:disabled{opacity:.6}.ai-model-controls progress{width:100%;height:5px;accent-color:var(--ai-accent)}.ai-model-controls progress[hidden]{display:none}.ai-model-controls[data-ready="true"] .ai-model-actions{display:none}.ai-model-controls[data-ready="true"]{padding:6px 10px}.ai-model-controls[data-ready="true"] strong{display:none}
+&lt;/style&gt;&lt;dialog id="ai-core" aria-label="Asistente Evolution"&gt;&lt;header class="ai-header"&gt;&lt;button type="button" class="ai-round" id="ai-menu" aria-label="Abrir historial de conversaciones" aria-controls="ai-history" aria-expanded="false" title="Historial"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"&gt;&lt;path d="M5 6h14M5 12h14M5 18h14"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button type="button" class="ai-round" id="ai-close" aria-label="Volver"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M20 12H4m7-7-7 7 7 7"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;div class="ai-brand"&gt;&lt;strong&gt;Evolution Intelligence&lt;/strong&gt;&lt;small id="ai-status" role="status"&gt;Motor local&lt;/small&gt;&lt;/div&gt;&lt;/header&gt;&lt;details hidden style="display:none!important" id="ai-model-controls" class="ai-model-controls" aria-label="Respaldo opcional"&gt;&lt;summary&gt;Opciones avanzadas · IA local opcional&lt;/summary&gt;&lt;div&gt;&lt;strong&gt;Respaldo local Qwen&lt;/strong&gt;&lt;small id="ai-model-detail"&gt;Opcional · Primera descarga por Internet. No instala programas.&lt;/small&gt;&lt;/div&gt;&lt;div class="ai-model-actions"&gt;&lt;select id="ai-model-select" aria-label="Modelo"&gt;&lt;option value="light"&gt;Ligero · 0.5B&lt;/option&gt;&lt;option value="standard"&gt;Estándar · 1.5B&lt;/option&gt;&lt;/select&gt;&lt;button type="button" id="ai-activate"&gt;Activar IA&lt;/button&gt;&lt;/div&gt;&lt;progress id="ai-model-progress" max="1" value="0" hidden&gt;&lt;/progress&gt;&lt;/details&gt;&lt;div id="ai-log" class="ai-log" role="log" aria-live="polite"&gt;&lt;section class="ai-intro"&gt;&lt;svg class="ai-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"&gt;&lt;path d="M18 7c2-5 7-5 10 0l13 25c3 6-3 10-8 7l-9-5M18 7 6 32c-3 7 2 11 9 7l17-10c5-3 5-8 2-13" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/&gt;&lt;/svg&gt;&lt;div class="ai-kicker"&gt;ONDA VIVA / EVOLUTION WEB&lt;/div&gt;&lt;h1&gt;Hola.&lt;br&gt;¿En qué puedo &lt;span&gt;ayudarte?&lt;/span&gt;&lt;/h1&gt;&lt;p&gt;Tu bitácora, horarios y equipo. Pregunta con tus propias palabras.&lt;/p&gt;&lt;div class="ai-suggestions"&gt;&lt;button data-ai-prompt="¿Qué relevos están pendientes?" type="button"&gt;&lt;b&gt;Relevos pendientes&lt;/b&gt;&lt;span&gt;↗&lt;/span&gt;&lt;/button&gt;&lt;button data-ai-prompt="Dame un resumen de la bitácora" type="button"&gt;&lt;b&gt;Resumen de cabina&lt;/b&gt;&lt;span&gt;↗&lt;/span&gt;&lt;/button&gt;&lt;button data-ai-prompt="Elige un relevo automáticamente" type="button"&gt;&lt;b&gt;Elegir un relevo&lt;/b&gt;&lt;span&gt;↗&lt;/span&gt;&lt;/button&gt;&lt;button data-ai-prompt="¿Quién está disponible mañana?" type="button"&gt;&lt;b&gt;Disponibilidad&lt;/b&gt;&lt;span&gt;↗&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;&lt;footer class="ai-compose"&gt;&lt;form id="ai-form"&gt;&lt;button type="button" id="ai-context" class="ai-round" aria-label="Consultar contexto de la bitácora"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;input id="ai-input" maxlength="500" placeholder="Pregunta a Evolution…" autocomplete="off" aria-label="Escribe tu pregunta"&gt;&lt;button type="submit" id="ai-send" class="ai-send" aria-label="Enviar pregunta"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M12 19V5m-6 6 6-6 6 6"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/form&gt;&lt;p class="ai-footer-note"&gt;Las reglas verifican cada propuesta · Tú autorizas los cambios&lt;/p&gt;&lt;/footer&gt;&lt;div id="ai-history" hidden&gt;&lt;button type="button" id="ai-history-shade" aria-label="Cerrar historial"&gt;&lt;/button&gt;&lt;aside class="ai-history-drawer" aria-label="Historial de conversaciones"&gt;&lt;header class="ai-history-head"&gt;&lt;div&gt;&lt;strong&gt;Conversaciones&lt;/strong&gt;&lt;small&gt;Evolution Intelligence&lt;/small&gt;&lt;/div&gt;&lt;button type="button" class="ai-round" id="ai-history-close" aria-label="Cerrar menú"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"&gt;&lt;path d="m6 6 12 12M18 6 6 18"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/header&gt;&lt;button type="button" id="ai-new-chat"&gt;&lt;span aria-hidden="true"&gt;＋&lt;/span&gt; Nuevo chat&lt;/button&gt;&lt;label class="ai-history-search"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"&gt;&lt;circle cx="10.5" cy="10.5" r="6.5"/&gt;&lt;path d="m16 16 5 5"/&gt;&lt;/svg&gt;&lt;input id="ai-search" type="search" placeholder="Buscar conversaciones" aria-label="Buscar conversaciones" autocomplete="off"&gt;&lt;/label&gt;&lt;p class="ai-history-label"&gt;RECIENTES&lt;/p&gt;&lt;div id="ai-chat-list" role="list" aria-label="Conversaciones guardadas"&gt;&lt;/div&gt;&lt;p class="ai-history-note" id="ai-history-note"&gt;Guardado en este navegador · No se envía a la nube.&lt;/p&gt;&lt;/aside&gt;&lt;/div&gt;&lt;/dialog&gt;&lt;script&gt;/* Evolution 5: asistente local de dominio. No usa modelos externos ni inventa disponibilidad. */
+const CoreAnswer = (()=&gt;{
+  const norm=s=&gt;Radio.claveNombre(String(s??'')).replace(/[^a-z0-9:\- ]/g,' ').replace(/\s+/g,' ').trim();
+  const has=(q,s)=&gt;(' '+q+' ').includes(' '+norm(s)+' ');
+  const findName=(q,list)=&gt;{
+    const full=list.filter(p=&gt;has(q,p.nombre));if(full.length)return full;
+    return list.filter(p=&gt;norm(p.nombre).split(' ').filter(x=&gt;x.length&gt;2).some(x=&gt;has(q,x)));
+  };
+  const name=(d,r,id)=&gt;d[r].find(x=&gt;x.id===id)?.nombre||'Sin asignar';
+  const detail=(d,r)=&gt;`${name(d,'programas',r.programa)} · ${r.fecha} · ${r.inicio}–${r.fin} · ${name(d,'personas',r.titular)}`;
+  const ordered=r=&gt;[...r].sort((a,b)=&gt;Number(a.fecha&lt;Radio.hoy())-Number(b.fecha&lt;Radio.hoy())||(a.fecha+a.inicio).localeCompare(b.fecha+b.inicio));
+  const candidates=(d,r,exclude=[])=&gt;Radio.candidatosRelevo(d,r).filter(p=&gt;!exclude.includes(p.id)&amp;&amp;!Radio.validarRelevo(d,{...r,relevo:p.id,estado:'Cubierto'}));
+  const explicitContext=(q,programs,date,times)=&gt;Boolean(programs.length||date||times.length);
+  function answer(d,question,ctx={},forced={}){
+    const q=norm(question).replace(/\b(?:est|sta)\s+a\s*libres?\b/g,'esta libre').replace(/\b(?:est|esta|estan|sta)\s+alibres?\b/g,'esta libre').replace(/\b(?:alibres?|libr[e]?s?|li[bv]ers?|libbre[s]?|livres?)\b/g,'libre').replace(/\b(?:disponivle[s]?|disponble[s]?|disponiblle[s]?)\b/g,'disponible').replace(/\b(?:qe|qien|quein|kien|quien)\b/g,'quien').replace(/\b(eprosan|eprosans|perosna[s]?|presona[s]?|persoan[s]?|personsa)\b/g,"personas"), people=findName(q,d.personas), programs=findName(q,d.programas);
+    const dates=[...q.matchAll(/\b\d{4}-\d{2}-\d{2}\b/g)].map(m=&gt;m[0]);
+    const date=dates[0]||(has(q,'manana')?Radio.sumarDias(Radio.hoy(),1):has(q,'hoy')?Radio.hoy():null);
+    if(date&amp;&amp;!Radio.fechaValida(date))return {text:'La fecha no es válida. Usa AAAA-MM-DD.'};
+    const times=[...q.matchAll(/\b(?:[01]?\d|2[0-3]):[0-5]\d\b/g)].map(m=&gt;m[0].padStart(5,'0'));
+    const busy=/\b(ocupad[oa]s?|no puede|no esta disponible|no disponible|excluye|excepto)\b/.test(q);
+    const assign=/\b(asign\w*|reemplaz\w*|sustitu\w*|elige|elegir|cubrelo|cubrirlo|busca|buscar|recomienda|recomendar)\b/.test(q);
+    const avail=/\b(disponib\w*|libre\w*|ocupad\w*|puede cubrir|puede hacer|quien cubre|quien puede)\b/.test(q);
+    const askPending=/\b(pendiente\w*|sin cubrir|sin relevo)\b/.test(q);
+    const stats=/\b(cuanto\w*|resumen|estadistica\w*|equidad|balance|horas|cobertura|reporte|contador)\b/.test(q);
+    if(!forced.id&amp;&amp;!assign&amp;&amp;!busy&amp;&amp;avail&amp;&amp;(date||times.length||/\b(personas?|presentadores?|equipo|libres?|disponibles?)\b/.test(q))){
+      const day=date||Radio.hoy();
+      if(times.length&gt;2||(times.length===2&amp;&amp;times[1]&lt;=times[0]))return {text:'Indica una franja válida, con hora de fin posterior al inicio.'};
+      const from=times[0]||'00:00',to=times[1]||'23:59';
+      const scope=people.length?people:d.personas;
+      const active=scope.filter(p=&gt;p.activo);
+      const free=[],occupied=[],limited=[];
+      for(const p of active){
+        const hits=d.relevos.filter(r=&gt;r.fecha===day&amp;&amp;(r.titular===p.id||(r.estado==='Cubierto'&amp;&amp;r.relevo===p.id))&amp;&amp;(times.length===1?r.inicio&lt;=from&amp;&amp;from&lt;r.fin:r.inicio&lt;to&amp;&amp;from&lt;r.fin));
+        const load=d.relevos.filter(r=&gt;r.estado==='Cubierto'&amp;&amp;r.relevo===p.id&amp;&amp;r.fecha&gt;=Radio.sumarDias(day,-((new Date(day+'T12:00:00Z').getUTCDay()+6)%7))&amp;&amp;r.fecha&lt;=Radio.sumarDias(Radio.sumarDias(day,-((new Date(day+'T12:00:00Z').getUTCDay()+6)%7)),6)).length;
+        if(hits.length)occupied.push(p.nombre+' ('+hits.map(r=&gt;r.inicio+'–'+r.fin).join(', ')+')');
+        else if(load&gt;=3)limited.push(p.nombre);
+        else free.push(p.nombre+' ('+load+'/3 relevos esta semana)');
+      }
+      const lines=['Disponibilidad según la bitácora · '+day+(times.length?' · '+times.join('–'):''), 'Sin compromisos registrados y con cupo semanal ('+free.length+'): '+(free.join('; ')||'Nadie.'),'Con registros en la franja ('+occupied.length+'): '+(occupied.join('; ')||'Nadie.'),'Sin cupo semanal ('+limited.length+'): '+(limited.join('; ')||'Nadie.')];
+      if(!active.length)lines.push('No hay personas activas que coincidan.');
+      lines.push('La bitácora no es un calendario personal completo. Confirma la disponibilidad real antes de asignar. No modifiqué registros.');
+      return {text:lines.join('\n\n')+'\n\n— Núcleo de reglas · Bitácora local'};
+    }
+    if(avail&amp;&amp;!assign&amp;&amp;people.length===1&amp;&amp;date&amp;&amp;times.length===2){const p=people[0];if(times[1]&lt;=times[0])return {text:'Indica una hora de fin posterior al inicio.'};const v=Radio.disponibilidad(d.relevos,p.id,{id:'',fecha:date,inicio:times[0],fin:times[1]});return {text:!p.activo?`${p.nombre} no está activo en el equipo.`:v.error?`${p.nombre}: ${v.error}`:`${p.nombre} no tiene cruces de relevos registrados en esa franja y lleva ${v.cantidad}/3 esta semana. Confirma su disponibilidad real.`};}
+    let rows=ordered(d.relevos.filter(r=&gt;(!date||r.fecha===date)&amp;&amp;(!programs.length||programs.some(p=&gt;p.id===r.programa))&amp;&amp;(!times.length|| (times.length===1?r.inicio&lt;=times[0]&amp;&amp;times[0]&lt;r.fin:r.inicio&lt;times[1]&amp;&amp;times[0]&lt;r.fin))));
+    if(stats&amp;&amp;!assign&amp;&amp;!avail){
+      const filtered=has(q,'mes')?rows.filter(r=&gt;r.fecha.startsWith(Radio.hoy().slice(0,7))):rows;
+      const s=Radio.resumen(filtered,d.personas);
+      if(people.length===1){const p=s.personas.find(x=&gt;x.id===people[0].id);return {text:`${p.nombre}: ${p.hechos} relevos realizados, ${p.recibidos} recibidos, ${(p.minutos/60).toLocaleString('es',{maximumFractionDigits:2})} h cubiertas. Saldo de equidad: ${p.hechos-p.recibidos}.`};}
+      return {text:`En la bitácora${date?' del '+date:''}: ${s.total} relevos, ${s.cubiertos} cubiertos, ${s.pendientes} pendientes y ${s.sinCubrir} sin cubrir. Horas cubiertas: ${(s.minutos/60).toLocaleString('es',{maximumFractionDigits:2})}. Equipo activo: ${d.personas.filter(p=&gt;p.activo).length}.`};
+    }
+    if(askPending&amp;&amp;!assign&amp;&amp;!avail&amp;&amp;!busy){const pending=rows.filter(r=&gt;has(q,'sin cubrir')?r.estado==='Sin cubrir':r.estado==='Pendiente');return {text:pending.length?`Encontré ${pending.length} relevos ${has(q,'sin cubrir')?'sin cubrir':'pendientes'}. Selecciona uno para buscar una alternativa.`:'No hay relevos sin cubrir para esos filtros.',choices:pending.slice(0,12).map(r=&gt;({id:r.id,label:detail(d,r)})),context:{intent:'recommend',exclude:[]}};}
+    if(!assign&amp;&amp;!avail&amp;&amp;!busy&amp;&amp;!forced.id){
+      if(/\b(hola|buenas|ayuda|funciona|que haces)\b/.test(q))return {text:'¡Hola! Puedo consultar tu bitácora, revisar disponibilidad registrada, calcular carga y elegir un relevo equilibrado. Por ejemplo: «¿Qué relevos están pendientes?» o «Asigna un relevo a Ruta Alterna mañana».'};
+      if(programs.length||people.length){const match=rows.filter(r=&gt;!people.length||people.some(p=&gt;r.titular===p.id||r.relevo===p.id));return {text:match.length?match.slice(0,8).map(r=&gt;`${detail(d,r)} · ${r.estado}${r.relevo?' · Relevo: '+name(d,'personas',r.relevo):''}`).join('\n'):'No encontré registros que coincidan.'};}
+      return {text:'Puedo ayudarte con relevos, horarios registrados, equipo, pendientes y estadísticas. Indica un programa, fecha o persona. No tengo acceso a calendarios externos.'};
+    }
+    // A single free-form query never changes data. Ambiguity is resolved with real records.
+    if(busy&amp;&amp;people.length&gt;1&amp;&amp;!forced.id)return {text:'Hay varias personas que coinciden. Escribe el nombre completo de quien está ocupado.'};
+    let excluded=busy?people.map(p=&gt;p.id):[];
+    if(busy&amp;&amp;!people.length&amp;&amp;ctx.candidate)excluded=[ctx.candidate];
+    excluded=[...new Set([...(forced.exclude||[]),...((!explicitContext(q,programs,date,times)&amp;&amp;ctx.turnId)?ctx.excluded||[]:[]),...excluded])];
+    let target=forced.id?d.relevos.find(r=&gt;r.id===forced.id):null;
+    if(forced.id&amp;&amp;!target)return {text:'Ese relevo ya no existe. Vuelve a consultar.'};
+    const explicit=Boolean(programs.length||date||times.length);
+    if(!target&amp;&amp;!explicit&amp;&amp;ctx.turnId&amp;&amp;(assign||busy||avail))target=d.relevos.find(r=&gt;r.id===ctx.turnId);
+    if(!target){
+      const byPerson=people.length?rows.filter(r=&gt;people.some(p=&gt;r.titular===p.id||r.relevo===p.id)):[];
+      const pending=rows.filter(r=&gt;r.estado!=='Cubierto');
+      const preferred=byPerson.filter(r=&gt;r.estado!=='Cubierto');
+      // Prefer an explicit unavailable titular/current replacement; otherwise use the open turns.
+      let pool=preferred.length?preferred:busy&amp;&amp;byPerson.length?byPerson:pending.length?pending:explicit?rows:[];
+      if(!explicit&amp;&amp;avail&amp;&amp;!assign&amp;&amp;!busy&amp;&amp;people.length&amp;&amp;byPerson.length){pool=byPerson;}
+      if(pool.length===1)target=pool[0];
+      else if(pool.length&gt;1)return {text:'¿A cuál de estos turnos te refieres? Necesito identificar el relevo antes de elegir a alguien.',choices:pool.slice(0,15).map(r=&gt;({id:r.id,label:detail(d,r)})),context:{intent:'recommend',exclude:excluded,requested:!busy&amp;&amp;people.length===1?people[0].id:null}};
+    }
+    if(!target){
+      if(people.length===1&amp;&amp;date&amp;&amp;times.length===2&amp;&amp;times[0]&lt;times[1]){
+        const p=people[0], v=Radio.disponibilidad(d.relevos,p.id,{id:'',fecha:date,inicio:times[0],fin:times[1]});
+        return {text:!p.activo?`${p.nombre} no está activo en el equipo.`:v.error?`${p.nombre}: ${v.error}`:`${p.nombre} no tiene cruces de relevos registrados en esa franja y lleva ${v.cantidad}/3 esta semana. Confirma su disponibilidad real.`};
+      }
+      return {text:'No pude identificar un turno concreto. Dime el programa y la fecha, o pregunta «¿Qué relevos están pendientes?». Si todavía no existe el turno, regístralo en Relevos.'};
+    }
+    const requested=forced.requested||(!busy&amp;&amp;people.length===1&amp;&amp;people[0].id!==target.titular?people[0].id:null);
+    const options=candidates(d,target,excluded);
+    const next={turnId:target.id,candidate:null,excluded};
+    if(busy&amp;&amp;people.length===0&amp;&amp;!ctx.candidate&amp;&amp;!forced.id)return {text:`Identifiqué ${detail(d,target)}. ¿Quién está ocupado? Escribe su nombre o pide que elija automáticamente.`,context:next};
+    if(requested){
+      const p=d.personas.find(p=&gt;p.id===requested), err=p?Radio.validarRelevo(d,{...target,relevo:p.id,estado:'Cubierto'}):'Persona no encontrada.';
+      if(!p||!p.activo||err||excluded.includes(requested)){
+        const other=options.find(x=&gt;x.id!==requested);return {text:`${p?.nombre||'Esa persona'} no puede asignarse: ${err||'no está activa o se indicó que está ocupada'}.${other?' La mejor alternativa registrada es '+other.nombre+'.':' No encontré otra opción válida.'}`,proposal:other?{id:target.id,person:other.id,original:JSON.stringify(target),label:detail(d,target),name:other.nombre,load:other.carga}:null,context:{turnId:target.id,candidate:other?.id,excluded}};
+      }
+      if(!assign&amp;&amp;!forced.id&amp;&amp;!busy)return {text:`${p.nombre} no tiene cruces registrados para ${detail(d,target)} y tiene cupo semanal. Debe confirmarse su disponibilidad real.`,context:{turnId:target.id,candidate:p.id,excluded}};
+      const load=Radio.disponibilidad(d.relevos,p.id,target).cantidad;
+      return {text:`${p.nombre} cumple las reglas de la bitácora para ese turno. Confirma si quieres guardar la asignación.`,proposal:{id:target.id,person:p.id,original:JSON.stringify(target),label:detail(d,target),name:p.nombre,load},context:{turnId:target.id,candidate:p.id,excluded}};
+    }
+    if(!options.length)return {text:`No encontré otro presentador activo sin cruces registrados y con cupo semanal para ${detail(d,target)}. No modifiqué nada.`,context:next};
+    const p=options[0];
+    return {text:`Elegí a ${p.nombre} para ${detail(d,target)}. Tiene ${p.carga} de 3 relevos esta semana, no presenta cruces registrados y fue seleccionado por carga y equidad. ${options.length&gt;1?'Hay '+(options.length-1)+' alternativas adicionales. ':''}Confirma su disponibilidad real antes de autorizar.`,proposal:{id:target.id,person:p.id,original:JSON.stringify(target),label:detail(d,target),name:p.nombre,load:p.carga},context:{turnId:target.id,candidate:p.id,excluded}};
+  }
+  return {answer,detail,candidates};
+})();
+&lt;/script&gt;&lt;script&gt;(()=&gt;{
+  'use strict';
+  const $=id=&gt;document.getElementById(id), panel=$('ai-core'), log=$('ai-log'), form=$('ai-form'), input=$('ai-input');
+  let ctx={},busy=false, opener=null, proposalToken=0, generation=0, history=[], controller=null, committing=false, activeId=null, practice=null, localOnly=false, memoryStore={active:null,chats:[]}, deleteId=null;
+  const el=(tag,cls,txt)=&gt;{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+  const btn=(text,fn,cls='ai-chip')=&gt;{const b=el('button',cls,text);b.type='button';b.addEventListener('click',fn);return b};
+  function scroll(){requestAnimationFrame(()=&gt;{log.scrollTop=log.scrollHeight;});}
+  // Saved conversations are local to this browser and shared by desktop/mobile.
+  const KEY='ondaviva.evolution.chats.v1', intro=log.querySelector('.ai-intro').cloneNode(true);
+  const drawer=$('ai-history'), menu=$('ai-menu'), search=$('ai-search'), list=$('ai-chat-list');
+  const blank=()=&gt;({active:null,chats:[]});
+  const uid=()=&gt;globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+  let practiceStore=blank();
+  function store(){if(practice)return practiceStore;if(localOnly)return memoryStore;try{const raw=localStorage.getItem(KEY);return raw?JSON.parse(raw):blank();}catch{localOnly=true;return memoryStore;}}
+  function save(st){if(practice){practiceStore=st;return;}memoryStore=st;try{localStorage.setItem(KEY,JSON.stringify(st));localOnly=false;}catch{localOnly=true;}notice();}
+  function notice(){const n=$('ai-history-note');n.textContent=practice?'Práctica: los chats no se guardan fuera de esta sesión.':localOnly?'No se pudo guardar en el navegador. Historial temporal.':'Guardado en este navegador · No se envía a la nube.';}
+  function persist(){if(!activeId||!history.length)return;const st=store();let c=st.chats.find(c=&gt;c.id===activeId);if(!c){c={id:activeId,title:'Nueva conversación',created:Date.now()};st.chats.push(c);}c.messages=history.slice(-80);c.context=ctx;c.updated=Date.now();const first=history.find(m=&gt;m.role==='user');if(first&amp;&amp;!c.custom)c.title=first.content.replace(/\s+/g,' ').trim().slice(0,70)||'Nueva conversación';st.active=activeId;st.chats=st.chats.sort((a,b)=&gt;b.updated-a.updated).slice(0,40);save(st);if(!drawer.hidden)drawList();}
+  function bubbleFor(m){const bubble=el('section','ai-message '+m.role);bubble.append(el('span','ai-speaker',m.role==='user'?'Tú':'Evolution'),el('div','ai-text',m.content));log.append(bubble);return bubble;}
+  function add(role,text){log.querySelector('.ai-intro')?.setAttribute('hidden','');const m={role,content:text};history.push(m);const bubble=bubbleFor(m);persist();scroll();return bubble;}
+  function abortQuery(){if(busy){generation++;controller?.abort();busy=false;log.querySelector('.ai-thinking')?.remove();add('assistant','Consulta interrumpida. Puedes volver a enviarla.');}proposalToken++;$('ai-send').disabled=false;}
+  function showIntro(){const copy=intro.cloneNode(true);copy.hidden=false;log.replaceChildren(copy);copy.querySelectorAll('[data-ai-prompt]').forEach(b=&gt;b.onclick=()=&gt;ask(b.dataset.aiPrompt));log.scrollTop=0;}
+  function restore(id, setActive=true){const st=store();const c=st.chats.find(x=&gt;x.id===id);activeId=c?.id||uid();history=c?.messages?JSON.parse(JSON.stringify(c.messages)):[];ctx=c?.context?JSON.parse(JSON.stringify(c.context)):{};proposalToken++;input.value='';log.replaceChildren();if(!history.length)showIntro();else{for(const m of history){const b=bubbleFor(m);if(m.proposal)b.append(el('p','ai-note','Propuesta anterior: '+m.proposal+' · Solicita una nueva antes de autorizar.'));}scroll();}if(setActive){st.active=c?.id||null;save(st);}notice();}
+  function switchChat(id){if(committing)return;abortQuery();restore(id);hideDrawer();}
+  function newChat(){switchChat(null);}
+  function drawList(){const st=store(), q=search.value.toLocaleLowerCase('es').trim();list.replaceChildren();notice();const chats=st.chats.filter(c=&gt;!q||(c.title+' '+c.messages.map(m=&gt;m.content).join(' ')).toLocaleLowerCase('es').includes(q)).sort((a,b)=&gt;b.updated-a.updated);if(!chats.length){list.append(el('p','ai-history-empty',q?'No se encontraron conversaciones.':'Aún no hay conversaciones. Escribe tu primera pregunta.'));return;}for(const c of chats){const row=el('div','ai-history-row'+(c.id===activeId?' current':''));if(c.id===deleteId){const text=el('p','ai-history-delete-label','¿Eliminar esta conversación?');const actions=el('div','ai-history-actions');actions.append(btn('Cancelar',()=&gt;{deleteId=null;drawList();}),btn('Eliminar',()=&gt;{if(committing)return;const latest=store();if(c.id===activeId){abortQuery();const after=store();after.chats=after.chats.filter(x=&gt;x.id!==c.id);after.active=null;save(after);restore(null,false);}else{latest.chats=latest.chats.filter(x=&gt;x.id!==c.id);save(latest);}deleteId=null;drawList();},'ai-history-danger'));row.append(text,actions);}else{const select=btn('',()=&gt;switchChat(c.id),'ai-history-select');select.append(el('strong','',c.title),el('small','',new Date(c.updated).toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'})+' · '+c.messages.length+' mensajes'));if(c.id===activeId)select.setAttribute('aria-current','true');const del=btn('×',()=&gt;{deleteId=c.id;drawList();},'ai-history-remove');del.setAttribute('aria-label','Eliminar '+c.title);del.title='Eliminar conversación';row.append(select,del);}list.append(row);}}
+  function showDrawer(){if(committing)return;deleteId=null;drawer.hidden=false;for(const n of panel.children){if(n!==drawer)n.inert=true;}menu.setAttribute('aria-expanded','true');search.value='';drawList();$('ai-new-chat').focus();}
+  function hideDrawer(focus=true){drawer.hidden=true;for(const n of panel.children){if(n!==drawer)n.inert=false;}menu.setAttribute('aria-expanded','false');deleteId=null;if(focus&amp;&amp;panel.open)menu.focus({preventScroll:true});}
+  menu.onclick=()=&gt;drawer.hidden?showDrawer():hideDrawer();$('ai-history-close').onclick=()=&gt;hideDrawer();$('ai-history-shade').onclick=()=&gt;hideDrawer();$('ai-new-chat').onclick=newChat;search.addEventListener('input',drawList);
+  panel.addEventListener('cancel',e=&gt;{if(committing){e.preventDefault();return;}if(!drawer.hidden){e.preventDefault();hideDrawer();}});
+  // Restore on each opening so a conversation continued in the other device mode is current.
+  function refreshHistory(){const mode=!!sesionDemo;if(practice!==mode){practice=mode;if(mode)practiceStore=blank();activeId=null;history=[];ctx={};}const st=store();const id=st.active||null;restore(id,false);notice();}
+  function read(){if(sesionDemo)return Radio.comprobarCopia(db);const raw=localStorage.getItem(Radio.CLAVE);return raw?Radio.comprobarCopia(JSON.parse(raw)):Radio.comprobarCopia(db);}
+  function bridge(){try{return parent.EvolutionAI}catch{return null}}
+  function status(){
+    const m=bridge()?.status()||{state:'unsupported',message:'Motor no disponible.'};
+    const loading=['checking','loading'].includes(m.state);
+    const prefix=sesionDemo?'Práctica · ':'';
+    $('ai-status').textContent=prefix+(m.cloudState==='online'?'IA Cloud conectada':m.cloudState==='ready'?'IA Cloud disponible':m.ready?'IA local preparada':loading?'Preparando modelo…':'Reglas locales disponibles');
+    $('ai-status').dataset.ready=String(!!m.ready);
+    $('ai-model-controls').dataset.ready=String(!!m.ready);
+    $('ai-model-detail').textContent=(m.ready?m.model+' · ':loading?Math.round((m.progress||0)*100)+'% · ':'')+(m.message||'Activa la IA para descargar el modelo.')+(m.cloudState?' · Cloud: '+({online:'verificada',ready:'lista para consultar',offline:'no disponible'}[m.cloudState]||m.cloudState):'');
+    $('ai-model-progress').hidden=!loading;$('ai-model-progress').value=m.progress||0;
+    $('ai-activate').disabled=loading||m.ready;$('ai-model-select').disabled=loading||m.ready;
+    $('ai-activate').textContent=loading?'Preparando…':m.state==='error'||m.state==='unsupported'?'Reintentar':'Activar IA local';
+  }
+  $('ai-activate').onclick=async()=&gt;{const api=bridge();if(!api)return;const result=api.activate($('ai-model-select').value);status();try{await result;}finally{status();}};
+  function open(trigger){opener=trigger||document.activeElement;if(!panel.open){refreshHistory();panel.showModal();parent.postMessage({channel:'onda-viva-evolution',action:'modal',open:true},'*');bridge()?.refresh();status();opener?.setAttribute('aria-expanded','true');}if(history.length)scroll();}
+  function close(){if(panel.open&amp;&amp;!committing)panel.close();}
+  window.openEvolutionAI=open;
+  document.addEventListener('click',e=&gt;{const b=e.target.closest('[data-ai-open]');if(!b)return;e.preventDefault();e.stopPropagation();open(b);},true);
+  $('ai-close').addEventListener('click',close);panel.addEventListener('close',()=&gt;{parent.postMessage({channel:'onda-viva-evolution',action:'modal',open:false},'*');hideDrawer(false);if(!committing)abortQuery();opener?.setAttribute('aria-expanded','false');opener?.focus?.({preventScroll:true});});
+  async function confirmProposal(p,card,token){
+    if(token!==proposalToken){card.append(el('p','ai-note','Esta propuesta caducó. Solicita una nueva.'));return;}
+    if(committing)return;committing=true;menu.disabled=true;
+    card.querySelectorAll('button').forEach(b=&gt;b.disabled=true);
+    try{
+      // Revalidar bajo el mismo mecanismo de escritura que los formularios de Onda Viva.
+      let reason='';const ok=await cambiar(actual=&gt;{
+        const r=actual.relevos.find(r=&gt;r.id===p.id);
+        if(!r||JSON.stringify(r)!==p.original){reason='El turno cambió. Solicita una propuesta nueva.';throw Error(reason);}
+        const person=actual.personas.find(x=&gt;x.id===p.person);
+        if(!person?.activo){reason='El presentador ya no está activo.';throw Error(reason);}
+        const next={...r,relevo:p.person,estado:'Cubierto'};
+        reason=Radio.validarRelevo(actual,next);if(reason)throw Error(reason);
+        Radio.guardarRelevo(actual,next);return actual;
+      },'Relevo asignado mediante Evolution');
+      if(!ok)throw Error(reason||'No se pudo guardar. Comprueba los datos y vuelve a intentar.');
+      proposalToken++;card.append(el('p','ai-note','✓ Asignación guardada'));add('assistant',`Listo. ${p.name} quedó asignado a ${p.label}. La bitácora ya está actualizada${sesionDemo?' en la práctica temporal':''}.`);ctx={};persist();
+    }catch(e){proposalToken++;card.append(el('p','ai-note',e.message));add('assistant','No realicé cambios: '+e.message);}finally{committing=false;menu.disabled=false;}
+  }
+  function render(res){
+    const message=add('assistant',res.text);
+    if(res.context?.turnId)ctx={...ctx,...res.context};
+    if(res.choices?.length){const choices=el('div','ai-choices'),choiceToken=proposalToken;res.choices.forEach(c=&gt;choices.append(btn(c.label,()=&gt;{if(choiceToken!==proposalToken){choices.append(el('p','ai-note','Consulta caducada. Vuelve a preguntar.'));return;}ask('Elegir relevo',{id:c.id,exclude:res.context?.exclude,requested:res.context?.requested},c.label)})));message.append(choices);}
+    if(res.proposal){const p=res.proposal;history[history.length-1].proposal=p.name+' · '+p.label;const token=++proposalToken, card=el('div','ai-proposal');card.append(el('span','ai-note','PROPUESTA DEL NÚCLEO'),el('strong','',p.name),el('p','',p.label),el('p','ai-note',`${p.load}/3 relevos semanales · Sin cruces registrados`));const actions=el('div','ai-actions');actions.append(btn('Autorizar y guardar →',()=&gt;confirmProposal(p,card,token),'ai-confirm'),btn('Otra opción',()=&gt;{if(token!==proposalToken)return;ask(`${p.name} está ocupado, elige otra persona`,{id:p.id,exclude:[...(ctx.excluded||[]),p.person]})}),btn('Cancelar',()=&gt;{if(token===proposalToken)proposalToken++;actions.querySelectorAll('button').forEach(b=&gt;b.disabled=true);card.append(el('p','ai-note','Cancelado. No se modificó la bitácora.'));}));card.append(actions);message.append(card);}
+    persist();scroll();
+  }
+  function domain(text,d){const q=Radio.claveNombre(text).replace(/\b(?:est|sta)\s+a\s*libres?\b/g,'esta libre').replace(/\b(?:est|esta|estan|sta)\s+alibres?\b/g,'esta libre').replace(/\b(?:alibres?|libr[e]?s?|li[bv]ers?|libbre[s]?|livres?)\b/g,'libre').replace(/\b(?:disponivle[s]?|disponble[s]?|disponiblle[s]?)\b/g,'disponible').replace(/\b(?:qe|qien|quein|kien|quien)\b/g,'quien');return /\b(relev\w*|bitacora|cabina|presentador\w*|emisora|programa\w*|turno\w*|cobertura|asign\w*|pendiente\w*|equidad|disponib\w*|horario\w*|ocupad\w*|libre\w*|personas?|eprosan\w*|perosna\w*|presona\w*|persoan\w*|equipo)\b/.test(q)||[...d.personas,...d.programas].some(p=&gt;p.nombre&amp;&amp;q.includes(Radio.claveNombre(p.nombre)));}
+  function contextFor(d){const turn=d.relevos.find(r=&gt;r.id===ctx.turnId);return {personas:d.personas.map(p=&gt;p.nombre),programas:d.programas.map(p=&gt;p.nombre),turno:turn?CoreAnswer.detail(d,turn):'',candidato:d.personas.find(p=&gt;p.id===ctx.candidate)?.nombre||'',fecha:Radio.hoy()};}
+  async function ask(text,forced={},display=text){
+    if(busy||committing||!text.trim())return;if(!activeId)refreshHistory();busy=true;proposalToken++;const run=++generation;const previous=history.slice(-6).map(({role,content})=&gt;({role,content}));add('user',display);input.value='';$('ai-send').disabled=true;
+    controller=new AbortController();const loading=el('div','ai-thinking');loading.setAttribute('role','status');loading.innerHTML='&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;small&gt;EVOLUTION ESTÁ PENSANDO&lt;/small&gt;';log.append(loading);scroll();
+    try{
+      const data=read(), isDomain=!!forced.id||domain(text,data)||!!(ctx.turnId&amp;&amp;/\b(otra|otro|cambial[oa]|hazlo|elige|puede|ocupad[oa])\b/.test(Radio.claveNombre(text))), api=bridge();let res;
+      if(!forced.id &amp;&amp; api?.identity?.(text)){res={text:api.identity(text)};}
+      else if(forced.id){res=CoreAnswer.answer(data,text,ctx,forced);}
+      else if(isDomain){
+        // Explicit and unambiguous rule results always win over a generated interpretation.
+        const direct=CoreAnswer.answer(data,text,ctx,forced);
+        res=direct;
+        const needsInterpretation=/^(Puedo ayudarte|No pude identificar|Hay varias personas|Identifiqué)/.test(direct.text);
+        if(needsInterpretation&amp;&amp;api?.status().ready){
+          try{const result=await api.chat({question:text,history:previous,context:contextFor(data),domain:true},controller.signal);
+            if(run!==generation)return;
+            if(result.mode==='bitacora'&amp;&amp;result.query){const interpreted=CoreAnswer.answer(read(),result.query,ctx,forced);res={...interpreted,text:'Interpretación: '+result.query+'\n\n'+interpreted.text};}
+          }catch(e){if(run!==generation)return;res={...direct,text:'No se pudo interpretar con el modelo. Consulta por reglas locales.\n\n'+direct.text};}
+        }
+      }else if(api?.status().ready||api?.cloudEnabled){
+        try{const result=await api.chat({question:text,history:previous,context:contextFor(data),domain:false},controller.signal);if(run!==generation)return;res={text:result.answer+(result.engine?'\n\n— '+result.engine:'')};}
+        catch(e){if(run!==generation)return;res={text:'No pude consultar el modelo: '+e.message+'. Vuelve a intentarlo.'};}
+      }else{res={text:'La conversación Cloud requiere la página publicada. Puedes consultar los relevos, el equipo y las estadísticas sin descargar modelos.'};}
+      if(run!==generation)return;loading.remove();render(res);
+    }catch(e){if(run===generation){loading.remove();add('assistant','No pude completar la consulta: '+e.message);}}
+    finally{if(run===generation){busy=false;$('ai-send').disabled=false;status();}}
+  }
+  form.addEventListener('submit',e=&gt;{e.preventDefault();ask(input.value);});
+  document.querySelectorAll('[data-ai-prompt]').forEach(b=&gt;b.onclick=()=&gt;ask(b.dataset.aiPrompt));
+  $('ai-context').onclick=()=&gt;ask('Dame un resumen de la bitácora');
+  setInterval(()=&gt;{if(panel.open)status()},400);
+})();
+&lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
 </textarea>
   <textarea hidden id="ov-source-mobile" aria-hidden="true">&lt;!doctype html&gt;
@@ -11107,7 +11356,7 @@ html.ov-mobile.m-motion-off *,html.ov-mobile.m-motion-off *::before,html.ov-mobi
             &lt;button type="button" class="m-tab" data-mobile-tab="panel" aria-label="Inicio" aria-current="page"&gt;&lt;span data-m-icon="home"&gt;&lt;/span&gt;&lt;span&gt;Inicio&lt;/span&gt;&lt;/button&gt;
             &lt;button type="button" class="m-tab" data-mobile-tab="bitacora" aria-label="Relevos"&gt;&lt;span data-m-icon="calendario"&gt;&lt;/span&gt;&lt;span&gt;Relevos&lt;/span&gt;&lt;/button&gt;
             &lt;button type="button" class="m-tab" data-mobile-tab="personas" aria-label="Equipo"&gt;&lt;span data-m-icon="equipo"&gt;&lt;/span&gt;&lt;span&gt;Equipo&lt;/span&gt;&lt;/button&gt;
-            &lt;button type="button" class="m-tab" data-mobile-tab="more" aria-label="Más opciones" aria-haspopup="dialog"&gt;&lt;span data-m-icon="layers"&gt;&lt;/span&gt;&lt;span&gt;Más&lt;/span&gt;&lt;/button&gt;
+            &lt;button class="m-tab m-ai-tab" type="button" data-mobile-tab="core" aria-label="Asistente Evolution" aria-haspopup="dialog"&gt;&lt;svg  viewBox="0 0 48 48" fill="none" aria-hidden="true"&gt;&lt;path d="M18 7c2-5 7-5 10 0l13 25c3 6-3 10-8 7l-9-5M18 7 6 32c-3 7 2 11 9 7l17-10c5-3 5-8 2-13" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/&gt;&lt;/svg&gt;&lt;span&gt;IA&lt;/span&gt;&lt;/button&gt;&lt;button type="button" class="m-tab" data-mobile-tab="more" aria-label="Más opciones" aria-haspopup="dialog"&gt;&lt;span data-m-icon="layers"&gt;&lt;/span&gt;&lt;span&gt;Más&lt;/span&gt;&lt;/button&gt;
           &lt;/div&gt;
           &lt;button class="m-add" id="m-add" type="button" data-accion="nuevo" aria-label="Registrar un relevo" aria-haspopup="dialog"&gt;&lt;span data-m-icon="mas"&gt;&lt;/span&gt;&lt;/button&gt;
         &lt;/nav&gt;
@@ -11257,7 +11506,7 @@ html.ov-mobile.m-motion-off *,html.ov-mobile.m-motion-off *::before,html.ov-mobi
   }
   function syncNav(showMore=false) {
     const group=showMore?'more':ruta==='panel'?'panel':ruta==='bitacora'?'bitacora':ruta==='personas'?'personas':'more';
-    const list=['panel','bitacora','personas','more'];
+    const list=['panel','bitacora','personas','core','more'];
     document.querySelector('.m-tabs')?.style.setProperty('--m-tab',String(list.indexOf(group)));
     document.querySelectorAll('[data-mobile-tab]').forEach(b=&gt;{
       if(b.dataset.mobileTab===group)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
@@ -11310,7 +11559,7 @@ html.ov-mobile.m-motion-off *,html.ov-mobile.m-motion-off *::before,html.ov-mobi
       button.addEventListener('click',()=&gt;{
         const tabs=document.querySelector('.m-tabs');
         tabs.classList.remove('m-liquid');void tabs.offsetWidth;tabs.classList.add('m-liquid');
-        if(button.dataset.mobileTab==='more')more();else navigate(button.dataset.mobileTab);
+        if(button.dataset.mobileTab==='core')window.openEvolutionAI(button);else if(button.dataset.mobileTab==='more')more();else navigate(button.dataset.mobileTab);
       });
     });
     // Keyboard navigation is available in addition to touch.
@@ -11319,9 +11568,9 @@ html.ov-mobile.m-motion-off *,html.ov-mobile.m-motion-off *::before,html.ov-mobi
       const buttons=[...document.querySelectorAll('[data-mobile-tab]')];
       const index=buttons.indexOf(document.activeElement);if(index&lt;0)return;
       ev.preventDefault();
-      const next=ev.key==='Home'?0:ev.key==='End'?3:(index+(ev.key==='ArrowRight'?1:3))%4;
+      const next=ev.key==='Home'?0:ev.key==='End'?buttons.length-1:(index+(ev.key==='ArrowRight'?1:buttons.length-1))%buttons.length;
       buttons[next].focus();
-      if (buttons[next].dataset.mobileTab !== "more") buttons[next].click();
+      if (!["more","core"].includes(buttons[next].dataset.mobileTab)) buttons[next].click();
     });
     document.addEventListener('click',ev=&gt;{
       const theme=ev.target.closest('[data-mobile-theme]');
@@ -11390,13 +11639,14 @@ html.ov-mobile.m-motion-off *,html.ov-mobile.m-motion-off *::before,html.ov-mobi
     }
   }
   window.OVSwitch = go;
+  window.OVPracticeActive = () =&gt; Boolean(sesionDemo);
   // Showcase works from either Settings dialog without navigating to another file.
   window.OVShowcaseSnapshot = () =&gt; {
     try {
       const original = typeof db !== 'undefined' ? db : null;
-      const empty = !original || !(original.personas?.length || original.programas?.length || original.relevos?.length);
-      const model = empty &amp;&amp; typeof Radio !== 'undefined' ? Radio.ejemplos() : original;
-      return window.parent !== window &amp;&amp; window.parent.OVWow?.summarizeModel?.(model) || null;
+      // An empty real bitacora stays empty; only explicit practice creates examples.
+      if (!original) return null;
+      return window.parent !== window &amp;&amp; window.parent.OVWow?.summarizeModel?.(original) || null;
     }
     catch(_error) { return null; }
   };
@@ -11425,7 +11675,255 @@ html.ov-mobile.m-motion-off *,html.ov-mobile.m-motion-off *::before,html.ov-mobi
   },true);
 })();
 &lt;/script&gt;
-&lt;/body&gt;
+&lt;style&gt;/* Evolution UI: colour-adaptive, private, accessible assistant. */
+:root{--ai-accent:#ff8053;--ai-glow:#9b4029;--ai-glow2:#f4ae6e;--ai-ink:#fff7ef}
+html[data-tema="morado"]{--ai-accent:#c4a5ff;--ai-glow:#6038b0;--ai-glow2:#9278e6;--ai-ink:#fff7ff}
+#ai-core{position:fixed;inset:0;margin:auto;width:min(680px,calc(100% - 36px));height:min(820px,calc(100% - 36px));max-width:none;max-height:none;padding:0;border:1px solid #ffffff30;border-radius:32px;background:#111213;color:var(--ai-ink);box-shadow:0 24px 100px #0009;overflow:hidden;font:inherit;isolation:isolate;box-sizing:border-box;z-index:999999}
+#ai-core:not([open]){display:none!important}#ai-core[open]{display:flex;flex-direction:column;animation:ai-enter .28s cubic-bezier(.2,.85,.25,1)}
+#ai-core::backdrop{background:#11151b96;backdrop-filter:blur(12px)}
+#ai-core::before{content:'';position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 90% -5%,var(--ai-glow2) 0%,transparent 42%),radial-gradient(ellipse at 5% 10%,var(--ai-glow) 0%,transparent 55%),linear-gradient(165deg,var(--ai-glow) 0%,#151516 47%,#111213 75%);opacity:.88;pointer-events:none}
+#ai-core *{box-sizing:border-box}#ai-core button{font:inherit;cursor:pointer;color:inherit;line-height:1.15}#ai-core button:disabled{opacity:.48;cursor:default}#ai-core button:focus-visible,#ai-core input:focus-visible{outline:2px solid var(--ai-accent);outline-offset:2px}
+.ai-header{display:flex;align-items:center;gap:12px;padding:20px 22px 12px;flex:none}.ai-header .ai-round{width:44px;height:44px}.ai-round{border:1px solid #ffffff35;background:#ffffff16;backdrop-filter:blur(18px);border-radius:50%;display:grid;place-items:center;padding:0;flex-shrink:0}.ai-round svg{width:20px;height:20px}.ai-brand{flex:1;min-width:0}.ai-brand strong{display:block;font-size:15px;letter-spacing:-.03em}.ai-brand small{display:block;color:#ffffffba;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px}
+.ai-log{flex:1;min-height:0;overflow:auto;padding:6px 22px 22px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff38 transparent}.ai-intro{padding:20px 0 20px}.ai-intro .ai-mark{width:53px;height:53px;display:block;margin-bottom:18px;filter:drop-shadow(0 0 16px #fff6)}.ai-kicker{font-size:10px;color:#fff9;letter-spacing:.18em;font-weight:700}.ai-intro h1{font-size:clamp(30px,5vw,47px);line-height:1.02;letter-spacing:-.065em;color:white;font-weight:520;margin:9px 0 13px}.ai-intro h1 span{color:var(--ai-accent);font-weight:650}.ai-intro p{font-size:13px;color:#fffc;max-width:35ch;margin:0;line-height:1.5}.ai-suggestions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:17px 0 3px}.ai-suggestions button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;justify-content:space-between;gap:14px;border:1px solid #ffffff21;border-radius:20px;background:#ffffff10;padding:13px;min-height:87px;transition:background .2s,transform .2s}.ai-suggestions button:hover{background:#ffffff25;transform:translateY(-2px)}.ai-suggestions b{font-size:12px;font-weight:580}.ai-suggestions span{font-size:17px;color:var(--ai-accent)}
+.ai-message{margin:16px 0;max-width:96%;display:flex;flex-direction:column;align-items:flex-start;gap:7px;animation:ai-enter .23s ease-out}.ai-message.user{align-items:flex-end;margin-left:auto;max-width:83%}.ai-speaker{font-size:11px;color:#ffffffa8;font-weight:650}.ai-message.user .ai-text{background:#f9f9f7;color:#16191b;border-radius:22px 22px 5px 22px;padding:13px 16px}.ai-text{font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}.ai-proposal{width:100%;border:1px solid #ffffff2d;background:linear-gradient(150deg,#ffffff17,#ffffff08);border-radius:22px;padding:16px;display:grid;gap:8px;overflow-wrap:anywhere}.ai-proposal strong{font-size:22px;letter-spacing:-.04em;color:white}.ai-proposal p{margin:0;font-size:12px;color:#fffd;line-height:1.4}.ai-note{font-size:10px!important;color:#ffffffaf!important;letter-spacing:.025em}.ai-actions,.ai-choices{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}.ai-chip,.ai-confirm{border:1px solid #ffffff2b;background:#ffffff13;border-radius:15px;padding:10px 12px;font-size:12px!important;min-height:38px;text-align:left}.ai-confirm{background:var(--ai-accent);border-color:transparent;color:#18131c!important;font-weight:750!important}.ai-choices .ai-chip{width:100%}
+.ai-compose{padding:10px 20px max(17px,env(safe-area-inset-bottom));flex:none;background:linear-gradient(0deg,#111213 78%,#11121300)}.ai-compose form{display:flex;align-items:center;gap:8px;border-radius:32px;border:1px solid #ffffff23;background:#222325;padding:7px 8px 7px 12px;box-shadow:inset 0 1px 0 #ffffff0a}.ai-compose input{font:inherit;color:#fff;font-size:16px;width:100%;min-width:0;border:0;background:transparent;padding:8px 1px;outline:none;box-shadow:none}.ai-compose input::placeholder{color:#ffffff72}.ai-compose .ai-round{width:34px;height:34px;border:0;background:transparent;color:#fff9}.ai-send{width:44px;height:44px;flex-shrink:0;border:2px solid transparent;border-radius:50%;background:linear-gradient(#292a2f,#101113) padding-box,conic-gradient(from 40deg,#fff3,#c9cfff,var(--ai-accent),#fff5,#fff,#58576f,#fff3) border-box;display:grid;place-items:center;box-shadow:0 3px 15px #0005}.ai-send svg{width:22px;height:22px}.ai-footer-note{text-align:center;font-size:10px;color:#ffffff80;margin:8px 0 0}.ai-thinking{display:flex;align-items:center;gap:4px;margin:18px 0;color:#fff9}.ai-thinking span{width:10px;height:10px;border-radius:50%;background:var(--ai-accent);animation:ai-pulse 1s infinite alternate}.ai-thinking span:nth-child(2){animation-delay:.13s}.ai-thinking span:nth-child(3){animation-delay:.26s}.ai-thinking span:nth-child(4){animation-delay:.39s}.ai-thinking small{font-size:9px;letter-spacing:.1em;margin-left:9px}
+.ai-launch-desktop{display:flex;align-items:center;gap:7px;white-space:nowrap}.ai-launch-desktop svg{width:19px;height:19px}.m-tabs{grid-template-columns:repeat(5,minmax(0,1fr))!important}.m-tab-indicator{width:calc((100% - 10px)/5)!important}.m-ai-tab svg{width:21px;height:21px}.m-ai-tab{color:var(--m-accent)!important}.m-ai-tab:active{transform:scale(.9)}
+html.ov-mobile #ai-core{width:min(var(--m-screen-w,390px),100vw);height:min(var(--m-screen-h,100dvh),100dvh);border-radius:38px}.ov-mobile .ai-header{padding:22px 17px 9px}.ov-mobile .ai-log{padding:6px 18px 20px}.ov-mobile .ai-intro{padding-top:18px}.ov-mobile .ai-intro h1{font-size:36px}.ov-mobile .ai-compose{padding-inline:14px}.ov-mobile .ai-brand small{font-size:9px}.ov-mobile .ai-suggestions button{min-height:85px}
+@media(max-width:600px){html.ov-mobile #ai-core,#ai-core{width:100vw;height:100dvh;border:0;border-radius:0;max-width:100vw;max-height:100dvh}.ai-header{padding-top:max(18px,env(safe-area-inset-top))}.ai-intro h1{font-size:37px}}
+@keyframes ai-pulse{to{transform:scale(1.45);opacity:.65}}@keyframes ai-enter{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#ai-core[open],.ai-message,.ai-thinking span{animation:none!important}.ai-suggestions button{transition:none}}
+
+#ai-core #ai-input{background:transparent!important;border:0!important;border-radius:0!important;color:#fff!important;box-shadow:none!important}#ai-core #ai-input::placeholder{color:#ffffff72!important}
+
+#ai-core .ai-intro[hidden]{display:none!important}#ai-core #ai-input:focus-visible{outline:0!important}#ai-core .ai-compose form:focus-within{border-color:var(--ai-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--ai-accent) 24%,transparent)}#ai-status[data-ready="true"]{color:#d0ffd8!important}#ai-core .ai-text{overflow-wrap:anywhere;white-space:pre-wrap}
+/* Evolution 7: sliding local conversation history. */
+#ai-core .ai-header{gap:10px}#ai-core #ai-menu{flex-shrink:0}#ai-core #ai-menu svg{width:22px;height:22px}
+#ai-history[hidden]{display:none!important}#ai-history{position:absolute;inset:0;z-index:20;display:flex;overflow:hidden;isolation:isolate}
+#ai-history-shade{position:absolute;inset:0;background:#05060a8f;border:0;border-radius:0;backdrop-filter:blur(4px)}
+.ai-history-drawer{position:relative;display:flex;flex-direction:column;gap:14px;width:min(340px,88%);height:100%;padding:20px 16px max(20px,env(safe-area-inset-bottom));background:linear-gradient(155deg,color-mix(in srgb,var(--ai-glow) 40%,#19191b),#151517 40%);border-right:1px solid #ffffff22;box-shadow:14px 0 55px #0008;animation:ai-slide .24s cubic-bezier(.2,.85,.25,1);min-width:0}
+.ai-history-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.ai-history-head strong{font-size:20px;letter-spacing:-.04em}.ai-history-head small{display:block;font-size:11px;color:#ffffffa0;margin-top:4px}.ai-history-head .ai-round{width:37px;height:37px;flex-shrink:0}.ai-history-head svg{width:19px;height:19px}
+#ai-new-chat{display:flex;gap:10px;align-items:center;justify-content:center;border:0;border-radius:16px;padding:13px 10px;min-height:45px;background:var(--ai-accent);color:#19131a!important;font-weight:700!important;font-size:14px!important}
+.ai-history-search{display:flex;align-items:center;gap:8px;border:1px solid #ffffff26;border-radius:14px;background:#ffffff0c;padding:0 12px;color:#ffffffaa}.ai-history-search svg{width:17px;height:17px;flex-shrink:0}#ai-core #ai-search{width:100%;min-width:0;padding:12px 0;background:transparent!important;color:white!important;box-shadow:none!important;border:0!important;border-radius:0;font:inherit;font-size:14px;outline:0}.ai-history-search:focus-within{border-color:var(--ai-accent)}#ai-search::placeholder{color:#ffffff80}
+.ai-history-label{font-size:10px;letter-spacing:.1em;color:#ffffff9c;font-weight:700;margin:0 2px}#ai-chat-list{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:6px;scrollbar-width:thin;scrollbar-color:#ffffff38 transparent}.ai-history-row{display:flex;align-items:center;gap:4px;border:1px solid transparent;border-radius:14px;padding:3px 4px;min-width:0}.ai-history-row.current{border-color:color-mix(in srgb,var(--ai-accent) 50%,transparent);background:#ffffff0c}.ai-history-select{flex:1;min-width:0;text-align:left;border:0;background:transparent;padding:11px 8px;border-radius:10px}.ai-history-select strong{font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:650}.ai-history-select small{display:block;font-size:10px;color:#ffffff88;margin-top:5px}.ai-history-remove{background:none;border:0;border-radius:10px;width:32px;height:38px;font-size:22px!important;color:#ffffff99!important;flex-shrink:0}.ai-history-remove:hover,.ai-history-select:hover{background:#ffffff13}.ai-history-delete-label{margin:4px;font-size:12px}.ai-history-row:has(.ai-history-delete-label){display:block;background:#ffffff0a;padding:10px}.ai-history-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:6px}.ai-history-danger{border:1px solid #ff83835c;background:#ab343c33;border-radius:12px;padding:9px 11px;font-size:12px!important;color:#ffd9d9!important}.ai-history-empty{font-size:13px;line-height:1.5;color:#ffffffa0;padding:8px 4px}.ai-history-note{font-size:10px;color:#ffffff90;line-height:1.5;margin:0 3px;flex:none}
+@keyframes ai-slide{from{transform:translateX(-100%);opacity:.5}to{transform:translateX(0);opacity:1}}@media(prefers-reduced-motion:reduce){.ai-history-drawer{animation:none}}
+
+
+/* Explicit opt-in and progress; domain rules do not depend on the model. */
+.ai-model-controls{display:grid;gap:8px;margin:0 18px 8px;padding:10px 12px;border:1px solid #ffffff24;background:#ffffff0c;border-radius:16px;color:var(--ai-ink)}
+.ai-model-controls summary{cursor:pointer;font-size:11px;color:inherit}.ai-model-controls:not([open]){padding:7px 12px}.ai-model-controls:not([open])&gt;*:not(summary){display:none!important}.ai-model-controls strong{display:block;font-size:12px}.ai-model-controls small{display:block;font-size:11px;opacity:.85;overflow-wrap:anywhere;line-height:1.3}
+.ai-model-actions{display:flex;gap:8px;align-items:center}.ai-model-actions select,.ai-model-actions button{min-width:0;border:1px solid #ffffff30;border-radius:10px;font:600 12px system-ui;padding:7px;color:var(--ai-ink);background:#29252c}.ai-model-actions select{flex:1}.ai-model-actions button{background:var(--ai-accent);color:#16121a}.ai-model-actions button:disabled{opacity:.6}.ai-model-controls progress{width:100%;height:5px;accent-color:var(--ai-accent)}.ai-model-controls progress[hidden]{display:none}.ai-model-controls[data-ready="true"] .ai-model-actions{display:none}.ai-model-controls[data-ready="true"]{padding:6px 10px}.ai-model-controls[data-ready="true"] strong{display:none}
+&lt;/style&gt;&lt;dialog id="ai-core" aria-label="Asistente Evolution"&gt;&lt;header class="ai-header"&gt;&lt;button type="button" class="ai-round" id="ai-menu" aria-label="Abrir historial de conversaciones" aria-controls="ai-history" aria-expanded="false" title="Historial"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"&gt;&lt;path d="M5 6h14M5 12h14M5 18h14"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;button type="button" class="ai-round" id="ai-close" aria-label="Volver"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M20 12H4m7-7-7 7 7 7"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;div class="ai-brand"&gt;&lt;strong&gt;Evolution Intelligence&lt;/strong&gt;&lt;small id="ai-status" role="status"&gt;Motor local&lt;/small&gt;&lt;/div&gt;&lt;/header&gt;&lt;details hidden style="display:none!important" id="ai-model-controls" class="ai-model-controls" aria-label="Respaldo opcional"&gt;&lt;summary&gt;Opciones avanzadas · IA local opcional&lt;/summary&gt;&lt;div&gt;&lt;strong&gt;Respaldo local Qwen&lt;/strong&gt;&lt;small id="ai-model-detail"&gt;Opcional · Primera descarga por Internet. No instala programas.&lt;/small&gt;&lt;/div&gt;&lt;div class="ai-model-actions"&gt;&lt;select id="ai-model-select" aria-label="Modelo"&gt;&lt;option value="light"&gt;Ligero · 0.5B&lt;/option&gt;&lt;option value="standard"&gt;Estándar · 1.5B&lt;/option&gt;&lt;/select&gt;&lt;button type="button" id="ai-activate"&gt;Activar IA&lt;/button&gt;&lt;/div&gt;&lt;progress id="ai-model-progress" max="1" value="0" hidden&gt;&lt;/progress&gt;&lt;/details&gt;&lt;div id="ai-log" class="ai-log" role="log" aria-live="polite"&gt;&lt;section class="ai-intro"&gt;&lt;svg class="ai-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"&gt;&lt;path d="M18 7c2-5 7-5 10 0l13 25c3 6-3 10-8 7l-9-5M18 7 6 32c-3 7 2 11 9 7l17-10c5-3 5-8 2-13" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/&gt;&lt;/svg&gt;&lt;div class="ai-kicker"&gt;ONDA VIVA / EVOLUTION WEB&lt;/div&gt;&lt;h1&gt;Hola.&lt;br&gt;¿En qué puedo &lt;span&gt;ayudarte?&lt;/span&gt;&lt;/h1&gt;&lt;p&gt;Tu bitácora, horarios y equipo. Pregunta con tus propias palabras.&lt;/p&gt;&lt;div class="ai-suggestions"&gt;&lt;button data-ai-prompt="¿Qué relevos están pendientes?" type="button"&gt;&lt;b&gt;Relevos pendientes&lt;/b&gt;&lt;span&gt;↗&lt;/span&gt;&lt;/button&gt;&lt;button data-ai-prompt="Dame un resumen de la bitácora" type="button"&gt;&lt;b&gt;Resumen de cabina&lt;/b&gt;&lt;span&gt;↗&lt;/span&gt;&lt;/button&gt;&lt;button data-ai-prompt="Elige un relevo automáticamente" type="button"&gt;&lt;b&gt;Elegir un relevo&lt;/b&gt;&lt;span&gt;↗&lt;/span&gt;&lt;/button&gt;&lt;button data-ai-prompt="¿Quién está disponible mañana?" type="button"&gt;&lt;b&gt;Disponibilidad&lt;/b&gt;&lt;span&gt;↗&lt;/span&gt;&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;&lt;/div&gt;&lt;footer class="ai-compose"&gt;&lt;form id="ai-form"&gt;&lt;button type="button" id="ai-context" class="ai-round" aria-label="Consultar contexto de la bitácora"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;input id="ai-input" maxlength="500" placeholder="Pregunta a Evolution…" autocomplete="off" aria-label="Escribe tu pregunta"&gt;&lt;button type="submit" id="ai-send" class="ai-send" aria-label="Enviar pregunta"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"&gt;&lt;path d="M12 19V5m-6 6 6-6 6 6"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/form&gt;&lt;p class="ai-footer-note"&gt;Las reglas verifican cada propuesta · Tú autorizas los cambios&lt;/p&gt;&lt;/footer&gt;&lt;div id="ai-history" hidden&gt;&lt;button type="button" id="ai-history-shade" aria-label="Cerrar historial"&gt;&lt;/button&gt;&lt;aside class="ai-history-drawer" aria-label="Historial de conversaciones"&gt;&lt;header class="ai-history-head"&gt;&lt;div&gt;&lt;strong&gt;Conversaciones&lt;/strong&gt;&lt;small&gt;Evolution Intelligence&lt;/small&gt;&lt;/div&gt;&lt;button type="button" class="ai-round" id="ai-history-close" aria-label="Cerrar menú"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"&gt;&lt;path d="m6 6 12 12M18 6 6 18"/&gt;&lt;/svg&gt;&lt;/button&gt;&lt;/header&gt;&lt;button type="button" id="ai-new-chat"&gt;&lt;span aria-hidden="true"&gt;＋&lt;/span&gt; Nuevo chat&lt;/button&gt;&lt;label class="ai-history-search"&gt;&lt;svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"&gt;&lt;circle cx="10.5" cy="10.5" r="6.5"/&gt;&lt;path d="m16 16 5 5"/&gt;&lt;/svg&gt;&lt;input id="ai-search" type="search" placeholder="Buscar conversaciones" aria-label="Buscar conversaciones" autocomplete="off"&gt;&lt;/label&gt;&lt;p class="ai-history-label"&gt;RECIENTES&lt;/p&gt;&lt;div id="ai-chat-list" role="list" aria-label="Conversaciones guardadas"&gt;&lt;/div&gt;&lt;p class="ai-history-note" id="ai-history-note"&gt;Guardado en este navegador · No se envía a la nube.&lt;/p&gt;&lt;/aside&gt;&lt;/div&gt;&lt;/dialog&gt;&lt;script&gt;/* Evolution 5: asistente local de dominio. No usa modelos externos ni inventa disponibilidad. */
+const CoreAnswer = (()=&gt;{
+  const norm=s=&gt;Radio.claveNombre(String(s??'')).replace(/[^a-z0-9:\- ]/g,' ').replace(/\s+/g,' ').trim();
+  const has=(q,s)=&gt;(' '+q+' ').includes(' '+norm(s)+' ');
+  const findName=(q,list)=&gt;{
+    const full=list.filter(p=&gt;has(q,p.nombre));if(full.length)return full;
+    return list.filter(p=&gt;norm(p.nombre).split(' ').filter(x=&gt;x.length&gt;2).some(x=&gt;has(q,x)));
+  };
+  const name=(d,r,id)=&gt;d[r].find(x=&gt;x.id===id)?.nombre||'Sin asignar';
+  const detail=(d,r)=&gt;`${name(d,'programas',r.programa)} · ${r.fecha} · ${r.inicio}–${r.fin} · ${name(d,'personas',r.titular)}`;
+  const ordered=r=&gt;[...r].sort((a,b)=&gt;Number(a.fecha&lt;Radio.hoy())-Number(b.fecha&lt;Radio.hoy())||(a.fecha+a.inicio).localeCompare(b.fecha+b.inicio));
+  const candidates=(d,r,exclude=[])=&gt;Radio.candidatosRelevo(d,r).filter(p=&gt;!exclude.includes(p.id)&amp;&amp;!Radio.validarRelevo(d,{...r,relevo:p.id,estado:'Cubierto'}));
+  const explicitContext=(q,programs,date,times)=&gt;Boolean(programs.length||date||times.length);
+  function answer(d,question,ctx={},forced={}){
+    const q=norm(question).replace(/\b(?:est|sta)\s+a\s*libres?\b/g,'esta libre').replace(/\b(?:est|esta|estan|sta)\s+alibres?\b/g,'esta libre').replace(/\b(?:alibres?|libr[e]?s?|li[bv]ers?|libbre[s]?|livres?)\b/g,'libre').replace(/\b(?:disponivle[s]?|disponble[s]?|disponiblle[s]?)\b/g,'disponible').replace(/\b(?:qe|qien|quein|kien|quien)\b/g,'quien').replace(/\b(eprosan|eprosans|perosna[s]?|presona[s]?|persoan[s]?|personsa)\b/g,"personas"), people=findName(q,d.personas), programs=findName(q,d.programas);
+    const dates=[...q.matchAll(/\b\d{4}-\d{2}-\d{2}\b/g)].map(m=&gt;m[0]);
+    const date=dates[0]||(has(q,'manana')?Radio.sumarDias(Radio.hoy(),1):has(q,'hoy')?Radio.hoy():null);
+    if(date&amp;&amp;!Radio.fechaValida(date))return {text:'La fecha no es válida. Usa AAAA-MM-DD.'};
+    const times=[...q.matchAll(/\b(?:[01]?\d|2[0-3]):[0-5]\d\b/g)].map(m=&gt;m[0].padStart(5,'0'));
+    const busy=/\b(ocupad[oa]s?|no puede|no esta disponible|no disponible|excluye|excepto)\b/.test(q);
+    const assign=/\b(asign\w*|reemplaz\w*|sustitu\w*|elige|elegir|cubrelo|cubrirlo|busca|buscar|recomienda|recomendar)\b/.test(q);
+    const avail=/\b(disponib\w*|libre\w*|ocupad\w*|puede cubrir|puede hacer|quien cubre|quien puede)\b/.test(q);
+    const askPending=/\b(pendiente\w*|sin cubrir|sin relevo)\b/.test(q);
+    const stats=/\b(cuanto\w*|resumen|estadistica\w*|equidad|balance|horas|cobertura|reporte|contador)\b/.test(q);
+    if(!forced.id&amp;&amp;!assign&amp;&amp;!busy&amp;&amp;avail&amp;&amp;(date||times.length||/\b(personas?|presentadores?|equipo|libres?|disponibles?)\b/.test(q))){
+      const day=date||Radio.hoy();
+      if(times.length&gt;2||(times.length===2&amp;&amp;times[1]&lt;=times[0]))return {text:'Indica una franja válida, con hora de fin posterior al inicio.'};
+      const from=times[0]||'00:00',to=times[1]||'23:59';
+      const scope=people.length?people:d.personas;
+      const active=scope.filter(p=&gt;p.activo);
+      const free=[],occupied=[],limited=[];
+      for(const p of active){
+        const hits=d.relevos.filter(r=&gt;r.fecha===day&amp;&amp;(r.titular===p.id||(r.estado==='Cubierto'&amp;&amp;r.relevo===p.id))&amp;&amp;(times.length===1?r.inicio&lt;=from&amp;&amp;from&lt;r.fin:r.inicio&lt;to&amp;&amp;from&lt;r.fin));
+        const load=d.relevos.filter(r=&gt;r.estado==='Cubierto'&amp;&amp;r.relevo===p.id&amp;&amp;r.fecha&gt;=Radio.sumarDias(day,-((new Date(day+'T12:00:00Z').getUTCDay()+6)%7))&amp;&amp;r.fecha&lt;=Radio.sumarDias(Radio.sumarDias(day,-((new Date(day+'T12:00:00Z').getUTCDay()+6)%7)),6)).length;
+        if(hits.length)occupied.push(p.nombre+' ('+hits.map(r=&gt;r.inicio+'–'+r.fin).join(', ')+')');
+        else if(load&gt;=3)limited.push(p.nombre);
+        else free.push(p.nombre+' ('+load+'/3 relevos esta semana)');
+      }
+      const lines=['Disponibilidad según la bitácora · '+day+(times.length?' · '+times.join('–'):''), 'Sin compromisos registrados y con cupo semanal ('+free.length+'): '+(free.join('; ')||'Nadie.'),'Con registros en la franja ('+occupied.length+'): '+(occupied.join('; ')||'Nadie.'),'Sin cupo semanal ('+limited.length+'): '+(limited.join('; ')||'Nadie.')];
+      if(!active.length)lines.push('No hay personas activas que coincidan.');
+      lines.push('La bitácora no es un calendario personal completo. Confirma la disponibilidad real antes de asignar. No modifiqué registros.');
+      return {text:lines.join('\n\n')+'\n\n— Núcleo de reglas · Bitácora local'};
+    }
+    if(avail&amp;&amp;!assign&amp;&amp;people.length===1&amp;&amp;date&amp;&amp;times.length===2){const p=people[0];if(times[1]&lt;=times[0])return {text:'Indica una hora de fin posterior al inicio.'};const v=Radio.disponibilidad(d.relevos,p.id,{id:'',fecha:date,inicio:times[0],fin:times[1]});return {text:!p.activo?`${p.nombre} no está activo en el equipo.`:v.error?`${p.nombre}: ${v.error}`:`${p.nombre} no tiene cruces de relevos registrados en esa franja y lleva ${v.cantidad}/3 esta semana. Confirma su disponibilidad real.`};}
+    let rows=ordered(d.relevos.filter(r=&gt;(!date||r.fecha===date)&amp;&amp;(!programs.length||programs.some(p=&gt;p.id===r.programa))&amp;&amp;(!times.length|| (times.length===1?r.inicio&lt;=times[0]&amp;&amp;times[0]&lt;r.fin:r.inicio&lt;times[1]&amp;&amp;times[0]&lt;r.fin))));
+    if(stats&amp;&amp;!assign&amp;&amp;!avail){
+      const filtered=has(q,'mes')?rows.filter(r=&gt;r.fecha.startsWith(Radio.hoy().slice(0,7))):rows;
+      const s=Radio.resumen(filtered,d.personas);
+      if(people.length===1){const p=s.personas.find(x=&gt;x.id===people[0].id);return {text:`${p.nombre}: ${p.hechos} relevos realizados, ${p.recibidos} recibidos, ${(p.minutos/60).toLocaleString('es',{maximumFractionDigits:2})} h cubiertas. Saldo de equidad: ${p.hechos-p.recibidos}.`};}
+      return {text:`En la bitácora${date?' del '+date:''}: ${s.total} relevos, ${s.cubiertos} cubiertos, ${s.pendientes} pendientes y ${s.sinCubrir} sin cubrir. Horas cubiertas: ${(s.minutos/60).toLocaleString('es',{maximumFractionDigits:2})}. Equipo activo: ${d.personas.filter(p=&gt;p.activo).length}.`};
+    }
+    if(askPending&amp;&amp;!assign&amp;&amp;!avail&amp;&amp;!busy){const pending=rows.filter(r=&gt;has(q,'sin cubrir')?r.estado==='Sin cubrir':r.estado==='Pendiente');return {text:pending.length?`Encontré ${pending.length} relevos ${has(q,'sin cubrir')?'sin cubrir':'pendientes'}. Selecciona uno para buscar una alternativa.`:'No hay relevos sin cubrir para esos filtros.',choices:pending.slice(0,12).map(r=&gt;({id:r.id,label:detail(d,r)})),context:{intent:'recommend',exclude:[]}};}
+    if(!assign&amp;&amp;!avail&amp;&amp;!busy&amp;&amp;!forced.id){
+      if(/\b(hola|buenas|ayuda|funciona|que haces)\b/.test(q))return {text:'¡Hola! Puedo consultar tu bitácora, revisar disponibilidad registrada, calcular carga y elegir un relevo equilibrado. Por ejemplo: «¿Qué relevos están pendientes?» o «Asigna un relevo a Ruta Alterna mañana».'};
+      if(programs.length||people.length){const match=rows.filter(r=&gt;!people.length||people.some(p=&gt;r.titular===p.id||r.relevo===p.id));return {text:match.length?match.slice(0,8).map(r=&gt;`${detail(d,r)} · ${r.estado}${r.relevo?' · Relevo: '+name(d,'personas',r.relevo):''}`).join('\n'):'No encontré registros que coincidan.'};}
+      return {text:'Puedo ayudarte con relevos, horarios registrados, equipo, pendientes y estadísticas. Indica un programa, fecha o persona. No tengo acceso a calendarios externos.'};
+    }
+    // A single free-form query never changes data. Ambiguity is resolved with real records.
+    if(busy&amp;&amp;people.length&gt;1&amp;&amp;!forced.id)return {text:'Hay varias personas que coinciden. Escribe el nombre completo de quien está ocupado.'};
+    let excluded=busy?people.map(p=&gt;p.id):[];
+    if(busy&amp;&amp;!people.length&amp;&amp;ctx.candidate)excluded=[ctx.candidate];
+    excluded=[...new Set([...(forced.exclude||[]),...((!explicitContext(q,programs,date,times)&amp;&amp;ctx.turnId)?ctx.excluded||[]:[]),...excluded])];
+    let target=forced.id?d.relevos.find(r=&gt;r.id===forced.id):null;
+    if(forced.id&amp;&amp;!target)return {text:'Ese relevo ya no existe. Vuelve a consultar.'};
+    const explicit=Boolean(programs.length||date||times.length);
+    if(!target&amp;&amp;!explicit&amp;&amp;ctx.turnId&amp;&amp;(assign||busy||avail))target=d.relevos.find(r=&gt;r.id===ctx.turnId);
+    if(!target){
+      const byPerson=people.length?rows.filter(r=&gt;people.some(p=&gt;r.titular===p.id||r.relevo===p.id)):[];
+      const pending=rows.filter(r=&gt;r.estado!=='Cubierto');
+      const preferred=byPerson.filter(r=&gt;r.estado!=='Cubierto');
+      // Prefer an explicit unavailable titular/current replacement; otherwise use the open turns.
+      let pool=preferred.length?preferred:busy&amp;&amp;byPerson.length?byPerson:pending.length?pending:explicit?rows:[];
+      if(!explicit&amp;&amp;avail&amp;&amp;!assign&amp;&amp;!busy&amp;&amp;people.length&amp;&amp;byPerson.length){pool=byPerson;}
+      if(pool.length===1)target=pool[0];
+      else if(pool.length&gt;1)return {text:'¿A cuál de estos turnos te refieres? Necesito identificar el relevo antes de elegir a alguien.',choices:pool.slice(0,15).map(r=&gt;({id:r.id,label:detail(d,r)})),context:{intent:'recommend',exclude:excluded,requested:!busy&amp;&amp;people.length===1?people[0].id:null}};
+    }
+    if(!target){
+      if(people.length===1&amp;&amp;date&amp;&amp;times.length===2&amp;&amp;times[0]&lt;times[1]){
+        const p=people[0], v=Radio.disponibilidad(d.relevos,p.id,{id:'',fecha:date,inicio:times[0],fin:times[1]});
+        return {text:!p.activo?`${p.nombre} no está activo en el equipo.`:v.error?`${p.nombre}: ${v.error}`:`${p.nombre} no tiene cruces de relevos registrados en esa franja y lleva ${v.cantidad}/3 esta semana. Confirma su disponibilidad real.`};
+      }
+      return {text:'No pude identificar un turno concreto. Dime el programa y la fecha, o pregunta «¿Qué relevos están pendientes?». Si todavía no existe el turno, regístralo en Relevos.'};
+    }
+    const requested=forced.requested||(!busy&amp;&amp;people.length===1&amp;&amp;people[0].id!==target.titular?people[0].id:null);
+    const options=candidates(d,target,excluded);
+    const next={turnId:target.id,candidate:null,excluded};
+    if(busy&amp;&amp;people.length===0&amp;&amp;!ctx.candidate&amp;&amp;!forced.id)return {text:`Identifiqué ${detail(d,target)}. ¿Quién está ocupado? Escribe su nombre o pide que elija automáticamente.`,context:next};
+    if(requested){
+      const p=d.personas.find(p=&gt;p.id===requested), err=p?Radio.validarRelevo(d,{...target,relevo:p.id,estado:'Cubierto'}):'Persona no encontrada.';
+      if(!p||!p.activo||err||excluded.includes(requested)){
+        const other=options.find(x=&gt;x.id!==requested);return {text:`${p?.nombre||'Esa persona'} no puede asignarse: ${err||'no está activa o se indicó que está ocupada'}.${other?' La mejor alternativa registrada es '+other.nombre+'.':' No encontré otra opción válida.'}`,proposal:other?{id:target.id,person:other.id,original:JSON.stringify(target),label:detail(d,target),name:other.nombre,load:other.carga}:null,context:{turnId:target.id,candidate:other?.id,excluded}};
+      }
+      if(!assign&amp;&amp;!forced.id&amp;&amp;!busy)return {text:`${p.nombre} no tiene cruces registrados para ${detail(d,target)} y tiene cupo semanal. Debe confirmarse su disponibilidad real.`,context:{turnId:target.id,candidate:p.id,excluded}};
+      const load=Radio.disponibilidad(d.relevos,p.id,target).cantidad;
+      return {text:`${p.nombre} cumple las reglas de la bitácora para ese turno. Confirma si quieres guardar la asignación.`,proposal:{id:target.id,person:p.id,original:JSON.stringify(target),label:detail(d,target),name:p.nombre,load},context:{turnId:target.id,candidate:p.id,excluded}};
+    }
+    if(!options.length)return {text:`No encontré otro presentador activo sin cruces registrados y con cupo semanal para ${detail(d,target)}. No modifiqué nada.`,context:next};
+    const p=options[0];
+    return {text:`Elegí a ${p.nombre} para ${detail(d,target)}. Tiene ${p.carga} de 3 relevos esta semana, no presenta cruces registrados y fue seleccionado por carga y equidad. ${options.length&gt;1?'Hay '+(options.length-1)+' alternativas adicionales. ':''}Confirma su disponibilidad real antes de autorizar.`,proposal:{id:target.id,person:p.id,original:JSON.stringify(target),label:detail(d,target),name:p.nombre,load:p.carga},context:{turnId:target.id,candidate:p.id,excluded}};
+  }
+  return {answer,detail,candidates};
+})();
+&lt;/script&gt;&lt;script&gt;(()=&gt;{
+  'use strict';
+  const $=id=&gt;document.getElementById(id), panel=$('ai-core'), log=$('ai-log'), form=$('ai-form'), input=$('ai-input');
+  let ctx={},busy=false, opener=null, proposalToken=0, generation=0, history=[], controller=null, committing=false, activeId=null, practice=null, localOnly=false, memoryStore={active:null,chats:[]}, deleteId=null;
+  const el=(tag,cls,txt)=&gt;{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+  const btn=(text,fn,cls='ai-chip')=&gt;{const b=el('button',cls,text);b.type='button';b.addEventListener('click',fn);return b};
+  function scroll(){requestAnimationFrame(()=&gt;{log.scrollTop=log.scrollHeight;});}
+  // Saved conversations are local to this browser and shared by desktop/mobile.
+  const KEY='ondaviva.evolution.chats.v1', intro=log.querySelector('.ai-intro').cloneNode(true);
+  const drawer=$('ai-history'), menu=$('ai-menu'), search=$('ai-search'), list=$('ai-chat-list');
+  const blank=()=&gt;({active:null,chats:[]});
+  const uid=()=&gt;globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
+  let practiceStore=blank();
+  function store(){if(practice)return practiceStore;if(localOnly)return memoryStore;try{const raw=localStorage.getItem(KEY);return raw?JSON.parse(raw):blank();}catch{localOnly=true;return memoryStore;}}
+  function save(st){if(practice){practiceStore=st;return;}memoryStore=st;try{localStorage.setItem(KEY,JSON.stringify(st));localOnly=false;}catch{localOnly=true;}notice();}
+  function notice(){const n=$('ai-history-note');n.textContent=practice?'Práctica: los chats no se guardan fuera de esta sesión.':localOnly?'No se pudo guardar en el navegador. Historial temporal.':'Guardado en este navegador · No se envía a la nube.';}
+  function persist(){if(!activeId||!history.length)return;const st=store();let c=st.chats.find(c=&gt;c.id===activeId);if(!c){c={id:activeId,title:'Nueva conversación',created:Date.now()};st.chats.push(c);}c.messages=history.slice(-80);c.context=ctx;c.updated=Date.now();const first=history.find(m=&gt;m.role==='user');if(first&amp;&amp;!c.custom)c.title=first.content.replace(/\s+/g,' ').trim().slice(0,70)||'Nueva conversación';st.active=activeId;st.chats=st.chats.sort((a,b)=&gt;b.updated-a.updated).slice(0,40);save(st);if(!drawer.hidden)drawList();}
+  function bubbleFor(m){const bubble=el('section','ai-message '+m.role);bubble.append(el('span','ai-speaker',m.role==='user'?'Tú':'Evolution'),el('div','ai-text',m.content));log.append(bubble);return bubble;}
+  function add(role,text){log.querySelector('.ai-intro')?.setAttribute('hidden','');const m={role,content:text};history.push(m);const bubble=bubbleFor(m);persist();scroll();return bubble;}
+  function abortQuery(){if(busy){generation++;controller?.abort();busy=false;log.querySelector('.ai-thinking')?.remove();add('assistant','Consulta interrumpida. Puedes volver a enviarla.');}proposalToken++;$('ai-send').disabled=false;}
+  function showIntro(){const copy=intro.cloneNode(true);copy.hidden=false;log.replaceChildren(copy);copy.querySelectorAll('[data-ai-prompt]').forEach(b=&gt;b.onclick=()=&gt;ask(b.dataset.aiPrompt));log.scrollTop=0;}
+  function restore(id, setActive=true){const st=store();const c=st.chats.find(x=&gt;x.id===id);activeId=c?.id||uid();history=c?.messages?JSON.parse(JSON.stringify(c.messages)):[];ctx=c?.context?JSON.parse(JSON.stringify(c.context)):{};proposalToken++;input.value='';log.replaceChildren();if(!history.length)showIntro();else{for(const m of history){const b=bubbleFor(m);if(m.proposal)b.append(el('p','ai-note','Propuesta anterior: '+m.proposal+' · Solicita una nueva antes de autorizar.'));}scroll();}if(setActive){st.active=c?.id||null;save(st);}notice();}
+  function switchChat(id){if(committing)return;abortQuery();restore(id);hideDrawer();}
+  function newChat(){switchChat(null);}
+  function drawList(){const st=store(), q=search.value.toLocaleLowerCase('es').trim();list.replaceChildren();notice();const chats=st.chats.filter(c=&gt;!q||(c.title+' '+c.messages.map(m=&gt;m.content).join(' ')).toLocaleLowerCase('es').includes(q)).sort((a,b)=&gt;b.updated-a.updated);if(!chats.length){list.append(el('p','ai-history-empty',q?'No se encontraron conversaciones.':'Aún no hay conversaciones. Escribe tu primera pregunta.'));return;}for(const c of chats){const row=el('div','ai-history-row'+(c.id===activeId?' current':''));if(c.id===deleteId){const text=el('p','ai-history-delete-label','¿Eliminar esta conversación?');const actions=el('div','ai-history-actions');actions.append(btn('Cancelar',()=&gt;{deleteId=null;drawList();}),btn('Eliminar',()=&gt;{if(committing)return;const latest=store();if(c.id===activeId){abortQuery();const after=store();after.chats=after.chats.filter(x=&gt;x.id!==c.id);after.active=null;save(after);restore(null,false);}else{latest.chats=latest.chats.filter(x=&gt;x.id!==c.id);save(latest);}deleteId=null;drawList();},'ai-history-danger'));row.append(text,actions);}else{const select=btn('',()=&gt;switchChat(c.id),'ai-history-select');select.append(el('strong','',c.title),el('small','',new Date(c.updated).toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'})+' · '+c.messages.length+' mensajes'));if(c.id===activeId)select.setAttribute('aria-current','true');const del=btn('×',()=&gt;{deleteId=c.id;drawList();},'ai-history-remove');del.setAttribute('aria-label','Eliminar '+c.title);del.title='Eliminar conversación';row.append(select,del);}list.append(row);}}
+  function showDrawer(){if(committing)return;deleteId=null;drawer.hidden=false;for(const n of panel.children){if(n!==drawer)n.inert=true;}menu.setAttribute('aria-expanded','true');search.value='';drawList();$('ai-new-chat').focus();}
+  function hideDrawer(focus=true){drawer.hidden=true;for(const n of panel.children){if(n!==drawer)n.inert=false;}menu.setAttribute('aria-expanded','false');deleteId=null;if(focus&amp;&amp;panel.open)menu.focus({preventScroll:true});}
+  menu.onclick=()=&gt;drawer.hidden?showDrawer():hideDrawer();$('ai-history-close').onclick=()=&gt;hideDrawer();$('ai-history-shade').onclick=()=&gt;hideDrawer();$('ai-new-chat').onclick=newChat;search.addEventListener('input',drawList);
+  panel.addEventListener('cancel',e=&gt;{if(committing){e.preventDefault();return;}if(!drawer.hidden){e.preventDefault();hideDrawer();}});
+  // Restore on each opening so a conversation continued in the other device mode is current.
+  function refreshHistory(){const mode=!!sesionDemo;if(practice!==mode){practice=mode;if(mode)practiceStore=blank();activeId=null;history=[];ctx={};}const st=store();const id=st.active||null;restore(id,false);notice();}
+  function read(){if(sesionDemo)return Radio.comprobarCopia(db);const raw=localStorage.getItem(Radio.CLAVE);return raw?Radio.comprobarCopia(JSON.parse(raw)):Radio.comprobarCopia(db);}
+  function bridge(){try{return parent.EvolutionAI}catch{return null}}
+  function status(){
+    const m=bridge()?.status()||{state:'unsupported',message:'Motor no disponible.'};
+    const loading=['checking','loading'].includes(m.state);
+    const prefix=sesionDemo?'Práctica · ':'';
+    $('ai-status').textContent=prefix+(m.cloudState==='online'?'IA Cloud conectada':m.cloudState==='ready'?'IA Cloud disponible':m.ready?'IA local preparada':loading?'Preparando modelo…':'Reglas locales disponibles');
+    $('ai-status').dataset.ready=String(!!m.ready);
+    $('ai-model-controls').dataset.ready=String(!!m.ready);
+    $('ai-model-detail').textContent=(m.ready?m.model+' · ':loading?Math.round((m.progress||0)*100)+'% · ':'')+(m.message||'Activa la IA para descargar el modelo.')+(m.cloudState?' · Cloud: '+({online:'verificada',ready:'lista para consultar',offline:'no disponible'}[m.cloudState]||m.cloudState):'');
+    $('ai-model-progress').hidden=!loading;$('ai-model-progress').value=m.progress||0;
+    $('ai-activate').disabled=loading||m.ready;$('ai-model-select').disabled=loading||m.ready;
+    $('ai-activate').textContent=loading?'Preparando…':m.state==='error'||m.state==='unsupported'?'Reintentar':'Activar IA local';
+  }
+  $('ai-activate').onclick=async()=&gt;{const api=bridge();if(!api)return;const result=api.activate($('ai-model-select').value);status();try{await result;}finally{status();}};
+  function open(trigger){opener=trigger||document.activeElement;if(!panel.open){refreshHistory();panel.showModal();parent.postMessage({channel:'onda-viva-evolution',action:'modal',open:true},'*');bridge()?.refresh();status();opener?.setAttribute('aria-expanded','true');}if(history.length)scroll();}
+  function close(){if(panel.open&amp;&amp;!committing)panel.close();}
+  window.openEvolutionAI=open;
+  document.addEventListener('click',e=&gt;{const b=e.target.closest('[data-ai-open]');if(!b)return;e.preventDefault();e.stopPropagation();open(b);},true);
+  $('ai-close').addEventListener('click',close);panel.addEventListener('close',()=&gt;{parent.postMessage({channel:'onda-viva-evolution',action:'modal',open:false},'*');hideDrawer(false);if(!committing)abortQuery();opener?.setAttribute('aria-expanded','false');opener?.focus?.({preventScroll:true});});
+  async function confirmProposal(p,card,token){
+    if(token!==proposalToken){card.append(el('p','ai-note','Esta propuesta caducó. Solicita una nueva.'));return;}
+    if(committing)return;committing=true;menu.disabled=true;
+    card.querySelectorAll('button').forEach(b=&gt;b.disabled=true);
+    try{
+      // Revalidar bajo el mismo mecanismo de escritura que los formularios de Onda Viva.
+      let reason='';const ok=await cambiar(actual=&gt;{
+        const r=actual.relevos.find(r=&gt;r.id===p.id);
+        if(!r||JSON.stringify(r)!==p.original){reason='El turno cambió. Solicita una propuesta nueva.';throw Error(reason);}
+        const person=actual.personas.find(x=&gt;x.id===p.person);
+        if(!person?.activo){reason='El presentador ya no está activo.';throw Error(reason);}
+        const next={...r,relevo:p.person,estado:'Cubierto'};
+        reason=Radio.validarRelevo(actual,next);if(reason)throw Error(reason);
+        Radio.guardarRelevo(actual,next);return actual;
+      },'Relevo asignado mediante Evolution');
+      if(!ok)throw Error(reason||'No se pudo guardar. Comprueba los datos y vuelve a intentar.');
+      proposalToken++;card.append(el('p','ai-note','✓ Asignación guardada'));add('assistant',`Listo. ${p.name} quedó asignado a ${p.label}. La bitácora ya está actualizada${sesionDemo?' en la práctica temporal':''}.`);ctx={};persist();
+    }catch(e){proposalToken++;card.append(el('p','ai-note',e.message));add('assistant','No realicé cambios: '+e.message);}finally{committing=false;menu.disabled=false;}
+  }
+  function render(res){
+    const message=add('assistant',res.text);
+    if(res.context?.turnId)ctx={...ctx,...res.context};
+    if(res.choices?.length){const choices=el('div','ai-choices'),choiceToken=proposalToken;res.choices.forEach(c=&gt;choices.append(btn(c.label,()=&gt;{if(choiceToken!==proposalToken){choices.append(el('p','ai-note','Consulta caducada. Vuelve a preguntar.'));return;}ask('Elegir relevo',{id:c.id,exclude:res.context?.exclude,requested:res.context?.requested},c.label)})));message.append(choices);}
+    if(res.proposal){const p=res.proposal;history[history.length-1].proposal=p.name+' · '+p.label;const token=++proposalToken, card=el('div','ai-proposal');card.append(el('span','ai-note','PROPUESTA DEL NÚCLEO'),el('strong','',p.name),el('p','',p.label),el('p','ai-note',`${p.load}/3 relevos semanales · Sin cruces registrados`));const actions=el('div','ai-actions');actions.append(btn('Autorizar y guardar →',()=&gt;confirmProposal(p,card,token),'ai-confirm'),btn('Otra opción',()=&gt;{if(token!==proposalToken)return;ask(`${p.name} está ocupado, elige otra persona`,{id:p.id,exclude:[...(ctx.excluded||[]),p.person]})}),btn('Cancelar',()=&gt;{if(token===proposalToken)proposalToken++;actions.querySelectorAll('button').forEach(b=&gt;b.disabled=true);card.append(el('p','ai-note','Cancelado. No se modificó la bitácora.'));}));card.append(actions);message.append(card);}
+    persist();scroll();
+  }
+  function domain(text,d){const q=Radio.claveNombre(text).replace(/\b(?:est|sta)\s+a\s*libres?\b/g,'esta libre').replace(/\b(?:est|esta|estan|sta)\s+alibres?\b/g,'esta libre').replace(/\b(?:alibres?|libr[e]?s?|li[bv]ers?|libbre[s]?|livres?)\b/g,'libre').replace(/\b(?:disponivle[s]?|disponble[s]?|disponiblle[s]?)\b/g,'disponible').replace(/\b(?:qe|qien|quein|kien|quien)\b/g,'quien');return /\b(relev\w*|bitacora|cabina|presentador\w*|emisora|programa\w*|turno\w*|cobertura|asign\w*|pendiente\w*|equidad|disponib\w*|horario\w*|ocupad\w*|libre\w*|personas?|eprosan\w*|perosna\w*|presona\w*|persoan\w*|equipo)\b/.test(q)||[...d.personas,...d.programas].some(p=&gt;p.nombre&amp;&amp;q.includes(Radio.claveNombre(p.nombre)));}
+  function contextFor(d){const turn=d.relevos.find(r=&gt;r.id===ctx.turnId);return {personas:d.personas.map(p=&gt;p.nombre),programas:d.programas.map(p=&gt;p.nombre),turno:turn?CoreAnswer.detail(d,turn):'',candidato:d.personas.find(p=&gt;p.id===ctx.candidate)?.nombre||'',fecha:Radio.hoy()};}
+  async function ask(text,forced={},display=text){
+    if(busy||committing||!text.trim())return;if(!activeId)refreshHistory();busy=true;proposalToken++;const run=++generation;const previous=history.slice(-6).map(({role,content})=&gt;({role,content}));add('user',display);input.value='';$('ai-send').disabled=true;
+    controller=new AbortController();const loading=el('div','ai-thinking');loading.setAttribute('role','status');loading.innerHTML='&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;small&gt;EVOLUTION ESTÁ PENSANDO&lt;/small&gt;';log.append(loading);scroll();
+    try{
+      const data=read(), isDomain=!!forced.id||domain(text,data)||!!(ctx.turnId&amp;&amp;/\b(otra|otro|cambial[oa]|hazlo|elige|puede|ocupad[oa])\b/.test(Radio.claveNombre(text))), api=bridge();let res;
+      if(!forced.id &amp;&amp; api?.identity?.(text)){res={text:api.identity(text)};}
+      else if(forced.id){res=CoreAnswer.answer(data,text,ctx,forced);}
+      else if(isDomain){
+        // Explicit and unambiguous rule results always win over a generated interpretation.
+        const direct=CoreAnswer.answer(data,text,ctx,forced);
+        res=direct;
+        const needsInterpretation=/^(Puedo ayudarte|No pude identificar|Hay varias personas|Identifiqué)/.test(direct.text);
+        if(needsInterpretation&amp;&amp;api?.status().ready){
+          try{const result=await api.chat({question:text,history:previous,context:contextFor(data),domain:true},controller.signal);
+            if(run!==generation)return;
+            if(result.mode==='bitacora'&amp;&amp;result.query){const interpreted=CoreAnswer.answer(read(),result.query,ctx,forced);res={...interpreted,text:'Interpretación: '+result.query+'\n\n'+interpreted.text};}
+          }catch(e){if(run!==generation)return;res={...direct,text:'No se pudo interpretar con el modelo. Consulta por reglas locales.\n\n'+direct.text};}
+        }
+      }else if(api?.status().ready||api?.cloudEnabled){
+        try{const result=await api.chat({question:text,history:previous,context:contextFor(data),domain:false},controller.signal);if(run!==generation)return;res={text:result.answer+(result.engine?'\n\n— '+result.engine:'')};}
+        catch(e){if(run!==generation)return;res={text:'No pude consultar el modelo: '+e.message+'. Vuelve a intentarlo.'};}
+      }else{res={text:'La conversación Cloud requiere la página publicada. Puedes consultar los relevos, el equipo y las estadísticas sin descargar modelos.'};}
+      if(run!==generation)return;loading.remove();render(res);
+    }catch(e){if(run===generation){loading.remove();add('assistant','No pude completar la consulta: '+e.message);}}
+    finally{if(run===generation){busy=false;$('ai-send').disabled=false;status();}}
+  }
+  form.addEventListener('submit',e=&gt;{e.preventDefault();ask(input.value);});
+  document.querySelectorAll('[data-ai-prompt]').forEach(b=&gt;b.onclick=()=&gt;ask(b.dataset.aiPrompt));
+  $('ai-context').onclick=()=&gt;ask('Dame un resumen de la bitácora');
+  setInterval(()=&gt;{if(panel.open)status()},400);
+})();
+&lt;/script&gt;&lt;/body&gt;
 &lt;/html&gt;
 </textarea>
 <!-- Optional interactive juror experience: both original demos remain intact. -->
@@ -11490,7 +11988,107 @@ html.ov-mobile.m-motion-off *,html.ov-mobile.m-motion-off *::before,html.ov-mobi
  <div class="ov-wow-palette-box"><div class="ov-wow-palette-top"><span id="ow-search-label" aria-label="Buscador">&#10022;</span><input id="ov-wow-search" autocomplete="off" placeholder="Buscar: relevos, reportes, movil..." aria-label="Buscar secciones y acciones"><button type="button" class="ov-wow-palette-esc" data-wow="close-palette">ESC</button></div><ul id="ov-wow-results" aria-label="Resultados de busqueda"></ul><div class="ov-wow-palette-hint">Ctrl / Cmd + K &middot; Abre r&aacute;pidamente una secci&oacute;n real de la app</div></div>
 </div>
 
-  <script id="ov-unified-loader">
+  <script id="evolution-web-engine">/* Evolution Web. WebLLM is an optional browser-local inference engine.
+   The Radio module remains the only authority for domain writes. */
+(()=>{
+  'use strict';
+  const CDN='https://esm.run/@mlc-ai/web-llm@0.2.89';
+  const sizes={'light':'0.5','standard':'1.5'};
+  function createBridge({loadRuntime=()=>import(CDN),getAdapter=()=>navigator.gpu?.requestAdapter(),secure=()=>window.isSecureContext}={}){
+    let engine=null, loading=null, generating=false;
+    let state={ready:false,state:'idle',model:'',progress:0,message:'Activa la IA para descargar el modelo.'};
+    const snapshot=()=>({...state});
+    function update(values){state={...state,...values};return snapshot();}
+    function abortError(){return new DOMException('Consulta cancelada','AbortError');}
+    async function activate(size='light'){
+      if(engine)return snapshot();if(loading)return loading;
+      if(!Object.hasOwn(sizes,size))throw Error('Modelo no admitido.');
+      update({ready:false,state:'checking',progress:0,message:'Comprobando compatibilidad WebGPU…'});
+      loading=(async()=>{
+        try{
+          if(!secure())throw Error('Se necesita HTTPS o localhost.');
+          const adapter=await getAdapter();
+          if(!adapter){update({state:'unsupported',message:'WebGPU no disponible. Las reglas locales siguen activas.'});return snapshot();}
+          const precision=adapter.features.has('shader-f16')?'q4f16':'q4f32';
+          const model=`Qwen2.5-${sizes[size]}B-Instruct-${precision}_1-MLC`;
+          update({state:'loading',model,message:'Descargando y preparando el modelo. La primera vez requiere Internet.'});
+          const lib=await loadRuntime();
+          if(!lib.prebuiltAppConfig?.model_list?.some(m=>m.model_id===model))throw Error('El modelo no figura en el catálogo de WebLLM.');
+          engine=await lib.CreateMLCEngine(model,{initProgressCallback:p=>{
+            const progress=Number.isFinite(p.progress)?Math.max(0,Math.min(1,p.progress)):0;
+            update({progress,message:String(p.text||'Preparando modelo…').slice(0,220)});
+          }});
+          return update({ready:true,state:'ready',progress:1,message:'Modelo local preparado.'});
+        }catch(e){engine=null;return update({ready:false,state:'error',message:String(e?.message||e).slice(0,250)});}
+        finally{loading=null;}
+      })();return loading;
+    }
+    async function chat(payload,signal){
+      if(!engine||!state.ready)throw Error('Activa primero la IA local.');
+      if(generating)throw Error('Ya hay una respuesta en curso.');
+      if(signal?.aborted)throw abortError();
+      generating=true;
+      const cancel=()=>{try{engine?.interruptGenerate?.()}catch{}};
+      signal?.addEventListener('abort',cancel,{once:true});
+      try{
+        const domain=!!payload.domain;
+        const system=domain?`Eres Evolution, asistente en español de una bitácora de radio. Interpreta la intención del usuario. Devuelve SOLO una consulta clara para el motor de reglas, sin responderla ni inventar datos, nombres, fechas o IDs. Usa los términos de la petición y su contexto. Consultas admitidas: relevos pendientes, resumen, disponibilidad de una persona en fecha y horario, asignar/elegir/reemplazar un relevo por programa/fecha, estadísticas por persona. Si falta información conserva la ambigüedad para que el motor pregunte. Contexto de referencia: ${JSON.stringify(payload.context||{}).slice(0,1800)}`:'Eres Evolution Intelligence, un asistente local. Responde en español de forma natural, breve y útil. No afirmes haber modificado una bitácora o accedido a datos externos; no tienes herramientas de escritura. Si no sabes algo, indícalo.';
+        const recent=(Array.isArray(payload.history)?payload.history:[]).filter(m=>['user','assistant'].includes(m.role)&&typeof m.content==='string').slice(-4).map(m=>({role:m.role,content:m.content.slice(0,500)}));
+        const messages=[{role:'system',content:system},...recent,{role:'user',content:String(payload.question||'').slice(0,500)}];
+        const result=await engine.chat.completions.create({messages,temperature:domain?0.05:0.65,max_tokens:domain?100:350,stream:false});
+        if(signal?.aborted)throw abortError();
+        const answer=result?.choices?.[0]?.message?.content?.trim();
+        if(!answer)throw Error('El modelo devolvió una respuesta vacía.');
+        return domain?{mode:'bitacora',query:answer.slice(0,500)}:{mode:'chat',answer:answer.slice(0,6000)};
+      }finally{generating=false;signal?.removeEventListener('abort',cancel);}
+    }
+    return {status:snapshot,refresh:async()=>snapshot(),activate,chat};
+  }
+  // Export the factory for reproducible integration tests with an injected adapter.
+  window.EvolutionWebFactory=createBridge;
+  function createHybrid(local,{request=(...args)=>fetch(...args),enabled=location.origin==='https://idrpx2025-dev.github.io'}={}){
+    const endpoint='https://onda-viva-evolution-cloud.ondaviva-evolution.workers.dev/chat';
+    let cloudState=enabled?'ready':null,cooldown=0;
+    const identity=q=>{
+      const n=String(q||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+      return /\b(quien|quienes|quiten)\b.*\b(creo|creador|creadores|hizo|desarrollo)\b/.test(n)&&!/\b(llama|meta|qwen|alibaba)\b/.test(n)?'Soy Evolution Intelligence, el asistente de Onda Viva. El concepto original es de Sofía Lozano y el diseño y desarrollo de la aplicación corresponden a Matthew Rodriguez. Utilizo Llama de Meta en Cloudflare.':'';
+    };
+    async function chat(payload,signal){
+      if(signal?.aborted)throw new DOMException('Consulta cancelada','AbortError');
+      const id=identity(payload.question);
+      if(!payload.domain&&id)return {mode:'chat',answer:id,engine:'Identidad local'};
+      // Domain data, history and write operations never leave the browser via this bridge.
+      if(!payload.domain&&enabled&&navigator.onLine!==false&&Date.now()>=cooldown){
+        const ctl=new AbortController(),cancel=()=>ctl.abort();
+        const timer=setTimeout(cancel,25000);signal?.addEventListener('abort',cancel,{once:true});
+        try{
+          const r=await request(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:String(payload.question||'').slice(0,2000),history:[]}),signal:ctl.signal});
+          if(!r.ok){if(r.status===429)cooldown=Date.now()+60000;throw Error('Cloud HTTP '+r.status);}
+          const d=await r.json();if(typeof d.response!=='string'||!d.response.trim())throw Error('Respuesta vacía');
+          if(signal?.aborted)throw new DOMException('Consulta cancelada','AbortError');
+          cloudState='online';return {mode:'chat',answer:d.response.slice(0,6000),engine:d.engine==='Evolution Identity'?'Identidad Cloud':'Evolution Cloud · Llama'};
+        }catch(e){if(signal?.aborted)throw new DOMException('Consulta cancelada','AbortError');cloudState='offline';cooldown=Math.max(cooldown,Date.now()+15000);}
+        finally{clearTimeout(timer);signal?.removeEventListener('abort',cancel);}
+      }
+      
+      if(payload.domain)throw Error('Modelo local no preparado');
+      return {mode:'chat',answer:'La IA Cloud no está disponible temporalmente. Puedes seguir consultando la bitácora sin descargar modelos.',engine:'Reglas locales / sin modelo'};
+    }
+    const status=()=>({...local.status(),cloudState,message:local.status().message+(enabled?' Las preguntas libres se envían a Cloudflare; evita datos personales.':'')});
+    return {cloudEnabled:enabled,identity,chat,status,activate:async()=>status(),refresh:async()=>status()};
+  }
+  window.EvolutionHybridFactory=createHybrid;
+  window.EvolutionAI=createHybrid(createBridge());
+})();
+
+(()=>{
+  const frames=[document.getElementById('ov-desktop'),document.getElementById('ov-mobile')];
+  const sync=()=>document.body.classList.toggle('ov-evolution-open',frames.some(f=>f&&!f.hidden&&f.dataset.evolutionOpen==='true'));
+  window.addEventListener('message',e=>{const f=frames.find(x=>x?.contentWindow===e.source);if(!f||e.data?.channel!=='onda-viva-evolution'||e.data.action!=='modal')return;f.dataset.evolutionOpen=String(e.data.open===true);sync();});
+  for(const f of frames)if(f)new MutationObserver(sync).observe(f,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+<script id="ov-unified-loader">
   (()=>{
     'use strict';
     const screens={
@@ -11577,7 +12175,8 @@ html.ov-mobile.m-motion-off *,html.ov-mobile.m-motion-off *::before,html.ov-mobi
  let previousFocus=null;
  let comparePrevious='desktop';
  let tourIndex=-1;
- let tourStartedDemo=false;
+ const tourOwnedPractice=new Set();
+ let routeRequest=0;
  let clockHandle=0;
  const steps=[
   {side:'desktop',route:'panel',title:'La cabina, de un vistazo',copy:'Este es el panel real de la emisora. Puedes revisar el estado de los relevos y empezar un ensayo con registros ficticios, sin alterar tus datos.'},
@@ -11676,23 +12275,30 @@ html.ov-mobile.m-motion-off *,html.ov-mobile.m-motion-off *::before,html.ov-mobi
   byId('ow-data-label').textContent=!data?'Abre una demo para cargar registros y ver sus indicadores.':data.isDemo?'Estos datos son ficticios y se usan para demostrar las funciones.':'Indicadores calculados a partir de la bit\u00e1cora local de este navegador.';
   byId('ow-next').textContent=!data?'Aun no se ha cargado la bit\u00e1cora.':data.next?'Pr\u00f3ximo relevo: '+data.next.show+' \u00b7 '+data.next.date+' \u00b7 '+data.next.time:'No hay relevos futuros registrados.';
  }
- function openRoute(side,route){
+ function openRoute(side,route,practice=false){
   if(!frames[side])return;
   if(!stage.hidden)closeStage({focus:false});
   if(document.body.classList.contains('ov-wow-compare'))stopCompare();
   const ux=api();if(!ux)return;
   ux.activate(side);
   const frame=frames[side];
+  const request=++routeRequest;
   function navigate(){
+   if(request!==routeRequest || (practice && tourIndex<0))return;
    try{
+    const win=frame.contentWindow;
     if(side==='desktop'){
      const doc=frame.contentDocument;
      if(doc&&!doc.getElementById('ov-intro')?.hidden)doc.getElementById('ov-skip')?.click();
     }
-    if(frame.contentWindow)frame.contentWindow.location.hash=route;
+    if(practice && win?.OVPracticeActive && !win.OVPracticeActive()){
+     win.iniciarDemo();tourOwnedPractice.add(side);
+    }
+    if(win)win.location.hash=route;
    }catch(_error){}
   }
-  try{if(frame.contentDocument?.readyState==='complete'||frame.contentDocument?.readyState==='interactive')navigate();else frame.addEventListener('load',navigate,{once:true})}catch(_error){frame.addEventListener('load',navigate,{once:true})}
+  // about:blank can be complete before the newly assigned srcdoc loads.
+  try{if(frame.contentDocument?.URL.split('#')[0]==='about:srcdoc' && frame.contentDocument.readyState!=='loading')navigate();else frame.addEventListener('load',navigate,{once:true})}catch(_error){frame.addEventListener('load',navigate,{once:true})}
  }
  function startCompare(){
   if(tourIndex>=0)stopTour();
@@ -11725,7 +12331,7 @@ html.ov-mobile.m-motion-off *,html.ov-mobile.m-motion-off *::before,html.ov-mobi
  function showTourStep(){
   const step=steps[tourIndex];if(!step)return;
   document.body.dataset.owTourSide=step.side;
-  openRoute(step.side,step.route);
+  openRoute(step.side,step.route,true);
   const fill=byId('ow-tour-progress');fill.replaceChildren();
   steps.forEach((_,idx)=>{const el=document.createElement('i');if(idx<=tourIndex)el.className='active';fill.appendChild(el)});
   byId('ow-tour-counter').textContent=(tourIndex+1)+' / '+steps.length;
@@ -11733,16 +12339,7 @@ html.ov-mobile.m-motion-off *,html.ov-mobile.m-motion-off *::before,html.ov-mobi
   byId('ov-wow-tour-copy').textContent=step.copy;
   byId('ow-tour-prev').disabled=tourIndex===0;
   byId('ow-tour-next').textContent=tourIndex===steps.length-1?'Terminar \u2713':'Siguiente \u2192';
-  // Start built-in safe, temporary sample scenario for the juror route only.
-  if(tourIndex===0&&!tourStartedDemo){
-    const activateExample=()=>{
-     try{
-      const win=frames.desktop.contentWindow;
-      if(typeof win?.iniciarDemo==='function'){win.iniciarDemo();tourStartedDemo=true}
-     }catch(_error){}
-    };
-    activateExample();frames.desktop.addEventListener('load',activateExample,{once:true});
-  }
+  // openRoute starts an isolated practice only when needed, in each edition.
  }
  function startTour(){
   if(document.body.classList.contains('ov-wow-compare'))stopCompare();
@@ -11754,7 +12351,10 @@ html.ov-mobile.m-motion-off *,html.ov-mobile.m-motion-off *::before,html.ov-mobi
  }
  function stopTour(){
   if(tourIndex<0)return;
-  tourIndex=-1;tour.hidden=true;document.body.classList.remove('ov-wow-touring');delete document.body.dataset.owTourSide;
+  tourIndex=-1;routeRequest++;tour.hidden=true;document.body.classList.remove('ov-wow-touring');delete document.body.dataset.owTourSide;
+  // Restore real data only for practice sessions started by this tour.
+  for(const side of tourOwnedPractice){try{frames[side].contentWindow?.salirDemo?.()}catch(_error){}}
+  tourOwnedPractice.clear();
   setBackInert(false);
  }
  function normalize(value){return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}

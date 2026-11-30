@@ -1,0 +1,37 @@
+{
+  "passed": [
+    "Desktop assistant opens",
+    "No automatic model download",
+    "Rules work before model activation",
+    "Proposal does not modify data",
+    "Explicit authorization changes real rule state",
+    "Cancel preserves data",
+    "Unsupported WebGPU fallback",
+    "Download failure fallback",
+    "Model load API and progress (mock)",
+    "Generative bridge routes free question (mock response)",
+    "New conversation and history",
+    "Search and restore history",
+    "Mobile button and shared conversation",
+    "390px mobile history",
+    "Jury launcher does not cover AI chat",
+    "Jury mode preserved",
+    "Original dashboard today/tomorrow alerts",
+    "Original form creates new shift",
+    "Original form edits shift",
+    "Original delete cancel and confirm",
+    "Original search and all filter groups",
+    "Original CSV file download",
+    "Original program catalog create/edit/delete",
+    "Original person catalog create/edit/delete",
+    "Original monthly report and print invocation",
+    "Original cross-mode bitacora state (simulated storage)"
+  ],
+  "total": 26,
+  "limitations": [
+    "Shared storage simulated",
+    "Model runtime simulated",
+    "No physical WebGPU",
+    "No real HTTPS navigation"
+  ]
+}
