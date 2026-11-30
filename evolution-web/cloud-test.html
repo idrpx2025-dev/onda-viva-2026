@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolution Hybrid Cloud</title>
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    min-height:100vh;
+    padding:24px;
+    background:#090e19;
+    color:#f8fafc;
+    font-family:system-ui,sans-serif
+}
+main{
+    max-width:700px;
+    margin:40px auto;
+    background:#141e30;
+    padding:25px;
+    border:1px solid #293851;
+    border-radius:26px
+}
+small{color:#94a3b8}
+h1{font-size:30px}
+textarea,button{
+    width:100%;
+    padding:15px;
+    margin:10px 0;
+    border-radius:14px;
+    font:inherit
+}
+textarea{
+    color:white;
+    background:#0b1220;
+    border:1px solid #34445e
+}
+button{
+    background:#2563eb;
+    color:white;
+    border:0;
+    cursor:pointer
+}
+button:disabled{opacity:.5}
+pre{
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+    line-height:1.7
+}
+</style>
+</head>
+<body>
+<main>
+<small>ONDA VIVA STUDIO / CLOUD LAB</small>
+<h1>Evolution Intelligence</h1>
+<p id="status">Preparado para probar</p>
+<textarea id="message" rows="4"
+placeholder="Escribe tu pregunta"></textarea>
+<button id="send">Enviar a Evolution Cloud</button>
+<pre id="answer"></pre>
+<small>Concepto: Sofia Lozano.
+Desarrollo: Matthew Rodriguez.</small>
+</main>
+
+<script src="evolution-hybrid.js"></script>
+<script>
+const button = document.getElementById("send");
+const status = document.getElementById("status");
+const answer = document.getElementById("answer");
+const input = document.getElementById("message");
+const history = [];
+
+button.onclick = async function () {
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    button.disabled = true;
+    status.textContent = "Procesando...";
+
+    try {
+        const result = await EvolutionHybrid.ask(
+            message,
+            history
+        );
+
+        answer.textContent = result.response;
+        status.textContent = result.engine;
+
+        if (result.cloud) {
+            history.push(
+                {role:"user", content:message},
+                {role:"assistant", content:result.response}
+            );
+
+            if (history.length > 8) {
+                history.splice(0, history.length - 8);
+            }
+        }
+
+    } finally {
+        button.disabled = false;
+    }
+};
+</script>
+</body>
+</html>
