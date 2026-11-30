@@ -42,3 +42,6 @@ Referencias: https://webllm.mlc.ai/docs/user/get_started.html y https://webllm.m
 ## Publicación y entrega
 
 Utiliza el script de PowerShell separado para publicar primero en `evolution-web/`. Esa copia usa claves de datos de prueba distintas de las oficiales. Prueba WebGPU, el modelo, las preguntas y las asignaciones en un navegador real. Si pasa, puedes publicar en la raíz con el modo Oficial. El video existente del repositorio no se reemplaza ni se borra. El formulario requiere el enlace público del video final de 4:58 y el ZIP con nombre Grado_Apellido_Nombre.zip. No envíes el formulario hasta revisar todos los enlaces.
+
+## Evolution Hybrid Cloud
+La versión híbrida prioriza Cloudflare para preguntas libres en el origen GitHub Pages autorizado. Activa Qwen local como respaldo opcional. Las reglas y autorizaciones de la bitácora permanecen locales. El historial se conserva en el navegador y no se envía automáticamente al servidor. Consulte AUDITORIA_HYBRID.md. En file:// se utiliza el modo local; pruebe la nube en GitHub Pages.

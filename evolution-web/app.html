@@ -6268,13 +6268,13 @@ const CoreAnswer = (()=&gt;{
     const m=bridge()?.status()||{state:'unsupported',message:'Motor no disponible.'};
     const loading=['checking','loading'].includes(m.state);
     const prefix=sesionDemo?'Práctica · ':'';
-    $('ai-status').textContent=prefix+(m.ready?'IA local preparada':loading?'Preparando modelo…':'Reglas locales disponibles');
+    $('ai-status').textContent=prefix+(m.cloudState==='online'?'IA Cloud conectada':m.cloudState==='ready'?'IA Cloud disponible':m.ready?'IA local preparada':loading?'Preparando modelo…':'Reglas locales disponibles');
     $('ai-status').dataset.ready=String(!!m.ready);
     $('ai-model-controls').dataset.ready=String(!!m.ready);
-    $('ai-model-detail').textContent=(m.ready?m.model+' · ':loading?Math.round((m.progress||0)*100)+'% · ':'')+(m.message||'Activa la IA para descargar el modelo.');
+    $('ai-model-detail').textContent=(m.ready?m.model+' · ':loading?Math.round((m.progress||0)*100)+'% · ':'')+(m.message||'Activa la IA para descargar el modelo.')+(m.cloudState?' · Cloud: '+({online:'verificada',ready:'lista para consultar',offline:'no disponible'}[m.cloudState]||m.cloudState):'');
     $('ai-model-progress').hidden=!loading;$('ai-model-progress').value=m.progress||0;
     $('ai-activate').disabled=loading||m.ready;$('ai-model-select').disabled=loading||m.ready;
-    $('ai-activate').textContent=loading?'Preparando…':m.state==='error'||m.state==='unsupported'?'Reintentar':'Activar IA';
+    $('ai-activate').textContent=loading?'Preparando…':m.state==='error'||m.state==='unsupported'?'Reintentar':'Activar IA local';
   }
   $('ai-activate').onclick=async()=&gt;{const api=bridge();if(!api)return;const result=api.activate($('ai-model-select').value);status();try{await result;}finally{status();}};
   function open(trigger){opener=trigger||document.activeElement;if(!panel.open){refreshHistory();panel.showModal();parent.postMessage({channel:'onda-viva-evolution',action:'modal',open:true},'*');bridge()?.refresh();status();opener?.setAttribute('aria-expanded','true');}if(history.length)scroll();}
@@ -6315,7 +6315,8 @@ const CoreAnswer = (()=&gt;{
     controller=new AbortController();const loading=el('div','ai-thinking');loading.setAttribute('role','status');loading.innerHTML='&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;small&gt;EVOLUTION ESTÁ PENSANDO&lt;/small&gt;';log.append(loading);scroll();
     try{
       const data=read(), isDomain=!!forced.id||domain(text,data)||!!(ctx.turnId&amp;&amp;/\b(otra|otro|cambial[oa]|hazlo|elige|puede|ocupad[oa])\b/.test(Radio.claveNombre(text))), api=bridge();let res;
-      if(forced.id){res=CoreAnswer.answer(data,text,ctx,forced);}
+      if(!forced.id &amp;&amp; api?.identity?.(text)){res={text:api.identity(text)};}
+      else if(forced.id){res=CoreAnswer.answer(data,text,ctx,forced);}
       else if(isDomain){
         // Explicit and unambiguous rule results always win over a generated interpretation.
         const direct=CoreAnswer.answer(data,text,ctx,forced);
@@ -6327,8 +6328,8 @@ const CoreAnswer = (()=&gt;{
             if(result.mode==='bitacora'&amp;&amp;result.query){const interpreted=CoreAnswer.answer(read(),result.query,ctx,forced);res={...interpreted,text:'Interpretación: '+result.query+'\n\n'+interpreted.text};}
           }catch(e){if(run!==generation)return;res={...direct,text:'No se pudo interpretar con el modelo. Consulta por reglas locales.\n\n'+direct.text};}
         }
-      }else if(api?.status().ready){
-        try{const result=await api.chat({question:text,history:previous,context:contextFor(data),domain:false},controller.signal);if(run!==generation)return;res={text:result.answer};}
+      }else if(api?.status().ready||api?.cloudEnabled){
+        try{const result=await api.chat({question:text,history:previous,context:contextFor(data),domain:false},controller.signal);if(run!==generation)return;res={text:result.answer+(result.engine?'\n\n— '+result.engine:'')};}
         catch(e){if(run!==generation)return;res={text:'No pude consultar el modelo: '+e.message+'. Vuelve a intentarlo.'};}
       }else{res={text:'Para conversar libremente, pulsa «Activar IA» y espera la descarga. Mientras tanto puedes consultar los relevos, el equipo y las estadísticas con las reglas locales.'};}
       if(run!==generation)return;loading.remove();render(res);
@@ -11811,13 +11812,13 @@ const CoreAnswer = (()=&gt;{
     const m=bridge()?.status()||{state:'unsupported',message:'Motor no disponible.'};
     const loading=['checking','loading'].includes(m.state);
     const prefix=sesionDemo?'Práctica · ':'';
-    $('ai-status').textContent=prefix+(m.ready?'IA local preparada':loading?'Preparando modelo…':'Reglas locales disponibles');
+    $('ai-status').textContent=prefix+(m.cloudState==='online'?'IA Cloud conectada':m.cloudState==='ready'?'IA Cloud disponible':m.ready?'IA local preparada':loading?'Preparando modelo…':'Reglas locales disponibles');
     $('ai-status').dataset.ready=String(!!m.ready);
     $('ai-model-controls').dataset.ready=String(!!m.ready);
-    $('ai-model-detail').textContent=(m.ready?m.model+' · ':loading?Math.round((m.progress||0)*100)+'% · ':'')+(m.message||'Activa la IA para descargar el modelo.');
+    $('ai-model-detail').textContent=(m.ready?m.model+' · ':loading?Math.round((m.progress||0)*100)+'% · ':'')+(m.message||'Activa la IA para descargar el modelo.')+(m.cloudState?' · Cloud: '+({online:'verificada',ready:'lista para consultar',offline:'no disponible'}[m.cloudState]||m.cloudState):'');
     $('ai-model-progress').hidden=!loading;$('ai-model-progress').value=m.progress||0;
     $('ai-activate').disabled=loading||m.ready;$('ai-model-select').disabled=loading||m.ready;
-    $('ai-activate').textContent=loading?'Preparando…':m.state==='error'||m.state==='unsupported'?'Reintentar':'Activar IA';
+    $('ai-activate').textContent=loading?'Preparando…':m.state==='error'||m.state==='unsupported'?'Reintentar':'Activar IA local';
   }
   $('ai-activate').onclick=async()=&gt;{const api=bridge();if(!api)return;const result=api.activate($('ai-model-select').value);status();try{await result;}finally{status();}};
   function open(trigger){opener=trigger||document.activeElement;if(!panel.open){refreshHistory();panel.showModal();parent.postMessage({channel:'onda-viva-evolution',action:'modal',open:true},'*');bridge()?.refresh();status();opener?.setAttribute('aria-expanded','true');}if(history.length)scroll();}
@@ -11858,7 +11859,8 @@ const CoreAnswer = (()=&gt;{
     controller=new AbortController();const loading=el('div','ai-thinking');loading.setAttribute('role','status');loading.innerHTML='&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;small&gt;EVOLUTION ESTÁ PENSANDO&lt;/small&gt;';log.append(loading);scroll();
     try{
       const data=read(), isDomain=!!forced.id||domain(text,data)||!!(ctx.turnId&amp;&amp;/\b(otra|otro|cambial[oa]|hazlo|elige|puede|ocupad[oa])\b/.test(Radio.claveNombre(text))), api=bridge();let res;
-      if(forced.id){res=CoreAnswer.answer(data,text,ctx,forced);}
+      if(!forced.id &amp;&amp; api?.identity?.(text)){res={text:api.identity(text)};}
+      else if(forced.id){res=CoreAnswer.answer(data,text,ctx,forced);}
       else if(isDomain){
         // Explicit and unambiguous rule results always win over a generated interpretation.
         const direct=CoreAnswer.answer(data,text,ctx,forced);
@@ -11870,8 +11872,8 @@ const CoreAnswer = (()=&gt;{
             if(result.mode==='bitacora'&amp;&amp;result.query){const interpreted=CoreAnswer.answer(read(),result.query,ctx,forced);res={...interpreted,text:'Interpretación: '+result.query+'\n\n'+interpreted.text};}
           }catch(e){if(run!==generation)return;res={...direct,text:'No se pudo interpretar con el modelo. Consulta por reglas locales.\n\n'+direct.text};}
         }
-      }else if(api?.status().ready){
-        try{const result=await api.chat({question:text,history:previous,context:contextFor(data),domain:false},controller.signal);if(run!==generation)return;res={text:result.answer};}
+      }else if(api?.status().ready||api?.cloudEnabled){
+        try{const result=await api.chat({question:text,history:previous,context:contextFor(data),domain:false},controller.signal);if(run!==generation)return;res={text:result.answer+(result.engine?'\n\n— '+result.engine:'')};}
         catch(e){if(run!==generation)return;res={text:'No pude consultar el modelo: '+e.message+'. Vuelve a intentarlo.'};}
       }else{res={text:'Para conversar libremente, pulsa «Activar IA» y espera la descarga. Mientras tanto puedes consultar los relevos, el equipo y las estadísticas con las reglas locales.'};}
       if(run!==generation)return;loading.remove();render(res);
@@ -12006,7 +12008,39 @@ const CoreAnswer = (()=&gt;{
   }
   // Export the factory for reproducible integration tests with an injected adapter.
   window.EvolutionWebFactory=createBridge;
-  window.EvolutionAI=createBridge();
+  function createHybrid(local,{request=(...args)=>fetch(...args),enabled=location.origin==='https://idrpx2025-dev.github.io'}={}){
+    const endpoint='https://onda-viva-evolution-cloud.ondaviva-evolution.workers.dev/chat';
+    let cloudState=enabled?'ready':null,cooldown=0;
+    const identity=q=>{
+      const n=String(q||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+      return /\b(quien|quienes|quiten)\b.*\b(creo|creador|creadores|hizo|desarrollo)\b/.test(n)&&!/\b(llama|meta|qwen|alibaba)\b/.test(n)?'Soy Evolution Intelligence, el asistente de Onda Viva. El concepto original es de Sofía Lozano y el diseño y desarrollo de la aplicación corresponden a Matthew Rodriguez. Utilizo Llama de Meta en la nube y Qwen como modelo local opcional.':'';
+    };
+    async function chat(payload,signal){
+      if(signal?.aborted)throw new DOMException('Consulta cancelada','AbortError');
+      const id=identity(payload.question);
+      if(!payload.domain&&id)return {mode:'chat',answer:id,engine:'Identidad local'};
+      // Domain data, history and write operations never leave the browser via this bridge.
+      if(!payload.domain&&enabled&&navigator.onLine!==false&&Date.now()>=cooldown){
+        const ctl=new AbortController(),cancel=()=>ctl.abort();
+        const timer=setTimeout(cancel,25000);signal?.addEventListener('abort',cancel,{once:true});
+        try{
+          const r=await request(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:String(payload.question||'').slice(0,2000),history:[]}),signal:ctl.signal});
+          if(!r.ok){if(r.status===429)cooldown=Date.now()+60000;throw Error('Cloud HTTP '+r.status);}
+          const d=await r.json();if(typeof d.response!=='string'||!d.response.trim())throw Error('Respuesta vacía');
+          if(signal?.aborted)throw new DOMException('Consulta cancelada','AbortError');
+          cloudState='online';return {mode:'chat',answer:d.response.slice(0,6000),engine:d.engine==='Evolution Identity'?'Identidad Cloud':'Evolution Cloud · Llama'};
+        }catch(e){if(signal?.aborted)throw new DOMException('Consulta cancelada','AbortError');cloudState='offline';cooldown=Math.max(cooldown,Date.now()+15000);}
+        finally{clearTimeout(timer);signal?.removeEventListener('abort',cancel);}
+      }
+      if(local.status().ready){const r=await local.chat(payload,signal);return {...r,engine:'Evolution Local · Qwen'};}
+      if(payload.domain)throw Error('Modelo local no preparado');
+      return {mode:'chat',answer:'La IA remota no está disponible. Puedes activar la IA local (Qwen) o seguir usando las funciones de la bitácora sin conexión al modelo.',engine:'Reglas locales / sin modelo'};
+    }
+    const status=()=>({...local.status(),cloudState,message:local.status().message+(enabled?' Las preguntas libres se envían a Cloudflare; evita datos personales.':'')});
+    return {cloudEnabled:enabled,identity,chat,status,activate:local.activate,refresh:async()=>status()};
+  }
+  window.EvolutionHybridFactory=createHybrid;
+  window.EvolutionAI=createHybrid(createBridge());
 })();
 
 (()=>{
