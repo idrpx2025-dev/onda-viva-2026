@@ -45,3 +45,5 @@ Utiliza el script de PowerShell separado para publicar primero en `evolution-web
 
 ## Evolution Hybrid Cloud
 La versión híbrida prioriza Cloudflare para preguntas libres en el origen GitHub Pages autorizado. Activa Qwen local como respaldo opcional. Las reglas y autorizaciones de la bitácora permanecen locales. El historial se conserva en el navegador y no se envía automáticamente al servidor. Consulte AUDITORIA_HYBRID.md. En file:// se utiliza el modo local; pruebe la nube en GitHub Pages.
+
+Actualizacion V3: consulta de disponibilidad integrada. Pruebas anteriores conservadas; requieren nueva validacion.
