@@ -1,42 +1,53 @@
 <!doctype html>
-<html lang="es" class="ov-mobile" data-tema="naranja">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#111213">
-  <title>Evolution Intelligence · Onda Viva Móvil</title>
-  <link rel="stylesheet" href="estilos.css">
+  <meta name="theme-color" content="#171418">
+  <meta name="description" content="Evolution Intelligence: chat para explorar ideas, aprender y crear.">
+  <title>Evolution Intelligence</title>
+  <link rel="stylesheet" href="estilos.css?v=3">
+  <script src="chat.js?v=3" defer></script>
 </head>
 <body>
-<dialog open id="ai-core" aria-label="Asistente Evolution">
-<header class="ai-header">
-<button type="button" class="ai-round" id="ai-menu" aria-label="Abrir historial de conversaciones" aria-controls="ai-history" popovertarget="ai-history" title="Historial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M5 6h14M5 12h14M5 18h14"/></svg></button>
-<button type="button" class="ai-round" id="ai-close" aria-disabled="true" aria-label="Volver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><div class="ai-brand"><strong>Evolution Intelligence</strong><small id="ai-status" role="status">Beta · Vista de estilo</small></div>
-</header><div id="ai-log" class="ai-log" role="log" aria-live="polite">
-<section class="ai-intro"><svg class="ai-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M18 7c2-5 7-5 10 0l13 25c3 6-3 10-8 7l-9-5M18 7 6 32c-3 7 2 11 9 7l17-10c5-3 5-8 2-13" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ai-kicker">ONDA VIVA / EVOLUTION WEB</div>
-<h1>Hola.<br>¿En qué puedo <span>ayudarte?</span>
-</h1>
-<p>Tu bitácora, horarios y equipo. Pregunta con tus propias palabras.</p><div class="ai-suggestions">
-<button aria-disabled="true" type="button"><b>Relevos pendientes</b><span>↗</span></button>
-<button aria-disabled="true" type="button"><b>Resumen de cabina</b><span>↗</span></button>
-<button aria-disabled="true" type="button"><b>Elegir un relevo</b><span>↗</span></button>
-<button aria-disabled="true" type="button"><b>Disponibilidad</b><span>↗</span></button></div>
-</section></div>
-<footer class="ai-compose"><div id="ai-form" class="ai-inputbar">
-<button type="button" id="ai-context" aria-disabled="true" class="ai-round" aria-label="Consultar contexto de la bitácora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4z"/></svg></button><input id="ai-input" maxlength="500" placeholder="Pregunta a Evolution…" autocomplete="off" aria-label="Escribe tu pregunta">
-<button type="button" id="ai-send" aria-disabled="true" class="ai-send" aria-label="Enviar pregunta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>
-<p class="ai-footer-note">Solo interfaz · No se envían mensajes</p>
-</footer><div id="ai-history" popover>
-<button type="button" id="ai-history-shade" popovertarget="ai-history" popovertargetaction="hide" aria-label="Cerrar historial"></button>
-<aside class="ai-history-drawer" aria-label="Historial de conversaciones">
-<header class="ai-history-head"><div><strong>Conversaciones</strong><small>Evolution Intelligence</small></div>
-<button type="button" class="ai-round" id="ai-history-close" popovertarget="ai-history" popovertargetaction="hide" aria-label="Cerrar menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-</header>
-<button type="button" id="ai-new-chat" aria-disabled="true"><span aria-hidden="true">＋</span> Nuevo chat</button><label class="ai-history-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="ai-search" type="search" placeholder="Buscar conversaciones" aria-label="Buscar conversaciones" autocomplete="off"></label>
-<p class="ai-history-label">RECIENTES</p><div id="ai-chat-list" role="list" aria-label="Conversaciones guardadas">
-<p class="ai-history-empty">Todavía no hay conversaciones.</p></div>
-<p class="ai-history-note" id="ai-history-note">Vista de estilo · No se guardan conversaciones.</p>
-</aside></div>
-</dialog>
+  <div class="boot" aria-hidden="true">
+    <div class="boot-grid"></div>
+    <div class="boot-stage">
+      <div class="boot-orbit"></div><div class="boot-orbit two"></div><div class="boot-orbit three"></div>
+      <svg class="mark" viewBox="0 0 48 48" fill="none"><path d="M18 7c2-5 7-5 10 0l13 25c3 6-3 10-8 7l-9-5M18 7 6 32c-3 7 2 11 9 7l17-10c5-3 5-8 2-13"/></svg>
+    </div>
+    <strong>EVOLUTION</strong><small>INTELLIGENCE</small><div class="boot-line"></div>
+  </div>
+  <main class="panel" aria-label="Chat de Evolution Intelligence">
+    <header class="top">
+      <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M18 7c2-5 7-5 10 0l13 25c3 6-3 10-8 7l-9-5M18 7 6 32c-3 7 2 11 9 7l17-10c5-3 5-8 2-13"/></svg>
+      <div class="name"><strong>Evolution Intelligence</strong><small id="connection">Chat en la nube</small></div>
+      <button class="icon reset" type="button" id="new-chat" aria-label="Nuevo chat" title="Nuevo chat">+</button>
+    </header>
+    <section class="log" id="log" aria-label="Conversación">
+      <div id="intro" class="intro">
+        <p class="kicker">TU ASISTENTE DE IA</p>
+        <h1>Hola.<br>¿En qué puedo <span>ayudarte?</span></h1>
+        <p>Explora una idea, aprende algo nuevo o empieza a crear.</p>
+        <div class="ideas" aria-label="Ideas para empezar">
+          <button type="button" data-example="Explícame cómo funcionan los eclipses en palabras simples.">Aprender algo <span aria-hidden="true">↗</span></button>
+          <button type="button" data-example="Dame tres ideas sencillas para una app que pueda crear.">Buscar ideas <span aria-hidden="true">↗</span></button>
+          <button type="button" data-example="Ayúdame a empezar un cuento corto de ciencia ficción.">Escribir algo <span aria-hidden="true">↗</span></button>
+          <button type="button" data-example="Explícame con un ejemplo qué hace CSS en una página web.">Entender código <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <div id="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <p id="loading" class="loading" role="status" hidden><i></i><i></i><i></i> Pensando…</p>
+    </section>
+    <footer class="bottom">
+      <form id="chat-form">
+        <textarea id="question" rows="1" maxlength="2000" placeholder="Escribe lo que quieras…" aria-label="Tu mensaje" required></textarea>
+        <button class="icon send" id="send" type="submit" aria-label="Enviar mensaje">↑</button>
+        <button class="icon send" id="stop" type="button" aria-label="Detener respuesta" hidden>■</button>
+      </form>
+      <p class="note">Tus mensajes se envían a Evolution Cloud. Evita datos personales.</p>
+      <noscript><p class="note">Activa JavaScript para usar el chat.</p></noscript>
+    </footer>
+  </main>
 </body>
 </html>
