@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#171418">
   <meta name="description" content="Evolution Intelligence: chat para explorar ideas, aprender y crear.">
   <title>Evolution Intelligence</title>
-  <link rel="stylesheet" href="estilos.css?v=3">
-  <script src="chat.js?v=3" defer></script>
+  <link rel="stylesheet" href="estilos.css?v=4">
+  <script src="chat.js?v=4" defer></script>
 </head>
 <body>
   <div class="boot" aria-hidden="true">
@@ -20,6 +20,7 @@
   </div>
   <main class="panel" aria-label="Chat de Evolution Intelligence">
     <header class="top">
+      <button class="icon menu" type="button" id="open-history" aria-label="Abrir conversaciones" title="Conversaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
       <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M18 7c2-5 7-5 10 0l13 25c3 6-3 10-8 7l-9-5M18 7 6 32c-3 7 2 11 9 7l17-10c5-3 5-8 2-13"/></svg>
       <div class="name"><strong>Evolution Intelligence</strong><small id="connection">Chat en la nube</small></div>
       <button class="icon reset" type="button" id="new-chat" aria-label="Nuevo chat" title="Nuevo chat">+</button>
@@ -40,14 +41,27 @@
       <p id="loading" class="loading" role="status" hidden><i></i><i></i><i></i> Pensando…</p>
     </section>
     <footer class="bottom">
+      <div id="attachment" class="attachment" hidden><span id="attachment-label" role="status"></span><button type="button" id="remove-file" aria-label="Quitar archivo">×</button></div>
+      <div id="mode-chip" class="attachment" hidden><span>✦ Crear ilustración</span><button type="button" id="cancel-image" aria-label="Salir del modo imagen">×</button></div>
+      <input id="file-picker" type="file" hidden accept=".txt,.md,.csv,.json,.log,.pdf,image/png,image/jpeg,image/webp">
+      <div id="plus-actions" class="plus-actions" hidden>
+        <button id="attach-file" type="button">Adjuntar archivo</button>
+        <button id="image-mode" type="button">✦ Crear imagen</button>
+      </div>
       <form id="chat-form">
-        <textarea id="question" rows="1" maxlength="2000" placeholder="Escribe lo que quieras…" aria-label="Tu mensaje" required></textarea>
+        <button class="icon plus" id="plus" type="button" aria-label="Más opciones" aria-controls="plus-actions" aria-expanded="false">+</button>
+        <textarea id="question" rows="1" maxlength="2000" placeholder="Escribe lo que quieras…" aria-label="Tu mensaje"></textarea>
         <button class="icon send" id="send" type="submit" aria-label="Enviar mensaje">↑</button>
         <button class="icon send" id="stop" type="button" aria-label="Detener respuesta" hidden>■</button>
       </form>
-      <p class="note">Tus mensajes se envían a Evolution Cloud. Evita datos personales.</p>
+      <p class="note">Al enviar, la pregunta y el texto leído se comparten con Evolution Cloud.</p>
       <noscript><p class="note">Activa JavaScript para usar el chat.</p></noscript>
     </footer>
   </main>
+  <dialog id="history" aria-labelledby="history-title">
+    <header class="drawer-head"><div><strong id="history-title">Conversaciones</strong><small>Guardadas en este navegador</small></div><button class="icon" type="button" id="close-history" aria-label="Cerrar conversaciones">×</button></header>
+    <button type="button" id="drawer-new">+ Nuevo chat</button>
+    <div id="history-list"></div>
+  </dialog>
 </body>
 </html>
